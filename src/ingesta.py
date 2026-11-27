@@ -1,3 +1,4 @@
+import re
 import chromadb
 from leer_pdfs import cargar_config, leer_paginas, RAIZ
 from rag import RUTA_CHROMA, COLECCION, get_modelo
@@ -10,9 +11,11 @@ RUIDO = [
 
 
 def limpiar(texto):
-    """Quita encabezados y pies de página repetidos."""
+    """Quita encabezados repetidos y une palabras cortadas por guion de fin de línea."""
     for r in RUIDO:
         texto = texto.replace(r, " ")
+    # "microker‐ nel" -> "microkernel"
+    texto = re.sub(r"([a-záéíóúñ])[‐\-]\s+([a-záéíóúñ])", r"\1\2", texto)
     return texto
 
 
