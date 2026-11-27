@@ -21,14 +21,14 @@ def limpiar(texto):
 
 def fragmentar(texto, tam=1200, solape=200):
     """Corta un texto en fragmentos de ~tam caracteres con solape."""
-        texto = " ".join(limpiar(texto).split())  # limpia y quita saltos de línea sobrantes     
+    texto = " ".join(limpiar(texto).split())
     if len(texto) < 80:
         return []
     frags = []
     ini = 0
     while ini < len(texto):
         fin = min(ini + tam, len(texto))
-        if fin < len(texto):                 
+        if fin < len(texto):
             corte = texto.rfind(". ", ini + tam // 2, fin)
             if corte != -1:
                 fin = corte + 1
@@ -75,7 +75,7 @@ def main():
 
     cliente = chromadb.PersistentClient(path=RUTA_CHROMA)
     try:
-        cliente.delete_collection(COLECCION)   # reconstruye desde cero
+        cliente.delete_collection(COLECCION)
     except Exception:
         pass
     col = cliente.create_collection(COLECCION, metadata={"hnsw:space": "cosine"})
