@@ -1,17 +1,30 @@
+import asyncio
 import os
+
 from dotenv import load_dotenv
 from telegram import Update
-from telegram.ext import ApplicationBuilder, MessageHandler, ContextTypes, filters
+from telegram.constants import ChatAction
+from telegram.ext import (ApplicationBuilder, CommandHandler, ContextTypes,
+                          MessageHandler, filters)
+
+from agent import responder
 
 load_dotenv()
 TOKEN = os.getenv("TELEGRAM_BOT_TOKEN")
 
 
-async def responder(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    texto = update.message.text
-    await update.message.reply_text(f"Recibí: {texto}")
+async def manejar(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    pregunta = update.message.text
+    # Avisa que la respuesta está en proceso (el modelo puede tardar unos segundos)
+    await context.bot.send_chat_action(
+        chat_id=update.effective_chat.id, action=ChatAction.TYPING
+    )
+    # El agente es código síncrono: se ejecuta en otro hilo para no bloquear el bot
+    respuesta, _ = await asyncio.to_thread(responder, pregunta, update.effective_user.id)
+    await update.message.reply_text(respuesta[:4000])   # Telegram admite 4096 caracteres
 
 
 app = ApplicationBuilder().token(TOKEN).build()
-app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, responder))
+app.add_handler(CommandHandler(["start", "help"], manejar))
+app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, manejar))
 app.run_polling()
