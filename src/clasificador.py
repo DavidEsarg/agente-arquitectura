@@ -10,10 +10,13 @@ import re
 import unicodedata
 
 # ---------- listas de señales (texto ya normalizado: minúsculas y sin tildes) ----------
-PALABRAS_CALCULO = [
-    "calcul", "disponibilidad", "uptime", "downtime", "nueves",
-    "en serie", "en paralelo", "redundan", "caida",
+# Un cálculo necesita un verbo que lo pida o una estructura de componentes.
+# La palabra "disponibilidad" sola NO basta (podría ser una pregunta conceptual).
+VERBOS_CALCULO = [
+    "calcul", "cuanto", "cuantas horas", "cuantos minutos", "cual es la disponibilidad",
+    "disponibilidad total",
 ]
+ESTRUCTURA_CALCULO = ["en serie", "en paralelo", "redundan", "replica", "dependencias"]
 PALABRAS_COMPROMISOS = [
     "ventaja", "desventaja", "trade-off", "tradeoff", "trade off", "compromiso",
     "versus", " vs ", "diferencia", "compar", "pros y contras", "sacrific",
@@ -54,10 +57,12 @@ def clasificar(pregunta):
     t = " " + normalizar(pregunta) + " "
     t_simple = t.strip()
 
-    # Regla 1: cálculo. Hay un número de disponibilidad Y una palabra de cálculo.
-    if PATRON_DISPONIBILIDAD.search(t) and _contiene(t, PALABRAS_CALCULO):
+    # Regla 1: cálculo. Hay un número de disponibilidad Y (un verbo de cálculo
+    # o una estructura de componentes en serie/paralelo).
+    if PATRON_DISPONIBILIDAD.search(t) and (
+            _contiene(t, VERBOS_CALCULO) or _contiene(t, ESTRUCTURA_CALCULO)):
         return {"tipo": "calculo", "accion": "herramienta", "regla": "R1_calculo",
-                "razon": "Contiene un valor de disponibilidad y una palabra de cálculo"}
+                "razon": "Contiene un valor de disponibilidad y pide un cálculo o describe componentes"}
 
     # Regla 2: saludo o ayuda. Toda la frase es un saludo, sin contenido técnico.
     if t_simple.strip(" .,!?/") in SALUDOS:

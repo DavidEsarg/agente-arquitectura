@@ -34,3 +34,11 @@ def test_resultado_incluye_regla_y_razon():
     r = clasificar("algo sin sentido")
     assert r["regla"] == "R6_por_defecto"
     assert r["razon"]
+
+
+def test_pregunta_conceptual_con_numero_no_es_calculo():
+    # Caso real de decisión incorrecta (v1 la enviaba a la herramienta)
+    r = clasificar("¿Qué significa una disponibilidad del 99.9%?")
+    assert r["tipo"] == "conceptual" and r["accion"] == "rag"
+    r2 = clasificar("¿Qué es un SLA de 99.9% de disponibilidad?")
+    assert r2["accion"] == "rag"

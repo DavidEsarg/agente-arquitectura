@@ -1,0 +1,29 @@
+{
+    "fecha": "2026-11-28T06:02:43+00:00",
+    "usuario": null,
+    "pregunta": "¿Qué significa una disponibilidad del 99.9%?",
+    "clasificacion": {
+        "tipo": "calculo",
+        "accion": "herramienta",
+        "regla": "R1_calculo",
+        "razon": "Contiene un valor de disponibilidad y una palabra de cálculo"
+    },
+    "decision_final": "herramienta",
+    "ejemplos_usados": [
+        "ej-calc-001",
+        "ej-calc-002",
+        "ej-calc-003"
+    ],
+    "herramienta": {
+        "nombre": "calcular_disponibilidad",
+        "entrada": {
+            "error": "La pregunta no es un problema de cálculo de disponibilidad en serie o paralelo."
+        },
+        "salida": {
+            "ok": false,
+            "error": "Tipo desconocido: None. Usa 'serie' o 'paralelo'"
+        }
+    },
+    "respuesta": "No pude calcularlo: Tipo desconocido: None. Usa 'serie' o 'paralelo'. No pude identificar los componentes. Indícalos con su disponibilidad y si van en serie o en paralelo, por ejemplo: «3 servicios al 99,9 % en serie».",
+    "latencia_s": 4.88
+}

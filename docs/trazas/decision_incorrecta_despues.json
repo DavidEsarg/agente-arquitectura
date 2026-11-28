@@ -1,0 +1,41 @@
+{
+    "fecha": "2026-11-28T06:09:55+00:00",
+    "usuario": null,
+    "pregunta": "¿Qué significa una disponibilidad del 99.9%?",
+    "clasificacion": {
+        "tipo": "conceptual",
+        "accion": "rag",
+        "regla": "R5_conceptual",
+        "razon": "Pide una definición o explicación"
+    },
+    "consulta_reescrita": "99.9 percent availability downtime calculation SLA software architecture",
+    "fragmentos": [
+        {
+            "fuente_id": "F02",
+            "pagina_impresa": 38,
+            "distancia": 0.119
+        },
+        {
+            "fuente_id": "F02",
+            "pagina_impresa": 26,
+            "distancia": 0.122
+        },
+        {
+            "fuente_id": "F01",
+            "pagina_impresa": 9,
+            "distancia": 0.13
+        },
+        {
+            "fuente_id": "F02",
+            "pagina_impresa": 42,
+            "distancia": 0.13
+        }
+    ],
+    "ejemplos_usados": [
+        "ej-conc-001",
+        "ej-conc-002"
+    ],
+    "decision_final": "respuesta_con_fragmentos",
+    "respuesta": "Significa un nivel de disponibilidad deseado expresado mediante el número de \"nueves\", donde cada \"nueve\" adicional representa una mejora de un orden de magnitud hacia el 100% de disponibilidad [F02, p. 26]. Este tipo de valores porcentuales altos reflejan la tolerancia al riesgo en términos del tiempo de inactividad no planificado aceptable para un sistema [F02, p. 26].\n\nFuentes: [F02, p. 26]",
+    "latencia_s": 12.93
+}
