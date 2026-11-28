@@ -1,0 +1,86 @@
+conceptual|¿Qué es la conascencia?
+conceptual|¿Qué es la cohesión en un módulo?
+conceptual|¿Qué es la complejidad ciclomática?
+conceptual|¿Qué es el antipatrón Frozen Caveman?
+conceptual|¿Qué es el antipatrón Groundhog Day?
+conceptual|¿Qué es el antipatrón Email-Driven Architecture?
+conceptual|¿Qué es el antipatrón Covering Your Assets?
+conceptual|¿Qué es el acoplamiento aferente?
+conceptual|¿Qué es el acoplamiento eferente?
+conceptual|¿Qué es el particionamiento por dominio?
+conceptual|¿Qué es el particionamiento técnico?
+conceptual|¿Qué es la topología de broker en una arquitectura dirigida por eventos?
+conceptual|¿Qué es la topología de mediador en una arquitectura dirigida por eventos?
+conceptual|¿Qué es la elasticidad como característica de arquitectura?
+conceptual|¿Qué son las características de arquitectura implícitas?
+conceptual|¿Qué es un arquitecto de software y cuáles son sus responsabilidades?
+conceptual|¿Qué es la primera ley de la arquitectura de software?
+conceptual|¿Qué es el antipatrón Integration Points?
+conceptual|¿Qué es el antipatrón Chain Reactions?
+conceptual|¿Qué es el antipatrón Blocked Threads?
+conceptual|¿Qué es el antipatrón Self-Denial Attacks?
+conceptual|¿Qué es el antipatrón Unbalanced Capacities?
+conceptual|¿Qué es el antipatrón Slow Responses?
+conceptual|¿Qué es el antipatrón Unbounded Result Sets?
+conceptual|¿Qué es el antipatrón Scaling Effects?
+conceptual|¿Qué es el patrón Handshaking?
+conceptual|¿Qué es el patrón Shed Load?
+conceptual|¿Qué es el patrón Back Pressure?
+conceptual|¿Qué es el patrón Decoupling Middleware?
+conceptual|¿Qué es el patrón Let It Crash?
+conceptual|¿Qué es el patrón Governor?
+conceptual|¿Qué es el patrón Test Harness?
+conceptual|¿Qué es una dependencia flexible?
+conceptual|¿Qué es la degradación elegante?
+conceptual|¿Qué es la modularidad en arquitectura de software?
+conceptual|¿Qué es la deuda técnica?
+conceptual|¿Qué es el último momento responsable al tomar decisiones de arquitectura?
+conceptual|¿Qué es la arquitectura accidental?
+conceptual|¿Qué es un Big Ball of Mud?
+conceptual|¿Qué es la ley de Conway?
+conceptual|¿Qué es la tolerancia al riesgo de un servicio?
+conceptual|¿Por qué se usan percentiles en los indicadores de nivel de servicio?
+conceptual|¿Qué son las medidas de control en un SLO?
+seleccion|¿Cuándo conviene usar percentiles en lugar de promedios para medir la latencia?
+seleccion|¿Cuándo conviene definir un SLO más estricto que el SLA?
+seleccion|¿Cuándo conviene aplicar el principio del último momento responsable?
+seleccion|¿Cuándo conviene la topología de mediador?
+seleccion|¿Cuándo conviene la topología de broker?
+seleccion|¿Cuándo conviene el particionamiento por dominio?
+seleccion|¿Cuándo conviene el particionamiento técnico?
+seleccion|¿Qué estilo conviene cuando la característica más importante es la elasticidad?
+seleccion|¿Cuándo conviene registrar una decisión de arquitectura como ADR?
+seleccion|¿Cuándo conviene aplicar el patrón Shed Load?
+seleccion|¿Cuándo conviene el patrón Handshaking?
+seleccion|¿Cuándo conviene el patrón Decoupling Middleware?
+seleccion|¿Cuándo conviene el patrón Let It Crash?
+seleccion|¿Cuándo conviene usar un Governor?
+seleccion|¿Cuándo conviene usar un Test Harness?
+seleccion|¿Cuándo conviene diseñar dependencias flexibles en lugar de estrictas?
+seleccion|¿Cuándo conviene usar componentes redundantes?
+seleccion|¿Cuándo conviene relajar un SLO?
+seleccion|¿Cuándo conviene fijar una meta de disponibilidad inferior al 100 %?
+seleccion|¿Cuándo conviene que un arquitecto profundice en un tema en lugar de mantener amplitud?
+seleccion|¿Qué estilo conviene cuando se necesita desplegar cada servicio de forma independiente?
+seleccion|¿Cuándo conviene una arquitectura monolítica en lugar de una distribuida?
+compromisos|¿Qué diferencia hay entre una característica de arquitectura explícita y una implícita?
+compromisos|¿Qué diferencia hay entre usar percentiles y usar promedios en un SLI?
+compromisos|¿Qué ventajas y desventajas tiene la redundancia de componentes?
+compromisos|¿Qué diferencia hay entre la deuda técnica y la arquitectura accidental?
+compromisos|¿Qué diferencia hay entre cohesión y acoplamiento?
+compromisos|¿Qué diferencia hay entre acoplamiento aferente y eferente?
+compromisos|¿Qué diferencia hay entre escalabilidad y elasticidad?
+compromisos|¿Qué diferencia hay entre la topología de broker y la de mediador?
+compromisos|¿Qué ventajas y desventajas tiene el particionamiento por dominio frente al técnico?
+compromisos|¿Cuáles son las ventajas y desventajas de la arquitectura de microservicios?
+compromisos|¿Cuáles son las desventajas de una arquitectura monolítica?
+compromisos|¿Qué compromisos implica elegir una arquitectura distribuida?
+compromisos|¿Qué diferencia hay entre una decisión de arquitectura y un principio de diseño?
+compromisos|¿Qué diferencia hay entre Handshaking y Back Pressure?
+compromisos|¿Qué diferencia hay entre Shed Load y Back Pressure?
+compromisos|¿Qué diferencia hay entre un módulo y un componente?
+compromisos|¿Qué diferencia hay entre conascencia estática y dinámica?
+compromisos|¿Qué diferencia hay entre la arquitectura basada en servicios y la de microservicios?
+compromisos|¿Qué diferencia hay entre arquitectura y diseño?
+compromisos|¿Cuáles son las ventajas y desventajas de la arquitectura orientada a servicios con orquestación?
+compromisos|¿Cuál es el compromiso entre profundidad y amplitud de conocimiento de un arquitecto?
