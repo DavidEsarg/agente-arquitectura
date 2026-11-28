@@ -12,6 +12,7 @@ RUIDO = [
 
 def limpiar(texto):
     """Quita encabezados repetidos y une palabras cortadas por guion de fin de línea."""
+    texto = " ".join(texto.split())      # primero: unifica espacios y saltos de línea
     for r in RUIDO:
         texto = texto.replace(r, " ")
     # "microker‐ nel" -> "microkernel"
