@@ -224,3 +224,7 @@ __marimo__/
 
 
 data/chroma/
+
+corpus/solo_local/
+data/trazas.jsonl
+data/trazas_evaluacion.jsonl
