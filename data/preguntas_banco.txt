@@ -84,3 +84,23 @@ compromisos|¿Qué diferencia hay entre la arquitectura basada en servicios y la
 compromisos|¿Qué diferencia hay entre arquitectura y diseño?
 compromisos|¿Cuáles son las ventajas y desventajas de la arquitectura orientada a servicios con orquestación?
 compromisos|¿Cuál es el compromiso entre profundidad y amplitud de conocimiento de un arquitecto?
+conceptual|¿Qué es una característica de arquitectura?
+conceptual|¿Qué es el antipatrón Big Ball of Mud?
+conceptual|¿Qué son las falacias de la computación distribuida?
+conceptual|¿Qué es la arquitectura orientada a servicios basada en orquestación?
+conceptual|¿Qué es la arquitectura cliente/servidor?
+conceptual|¿Qué es el tiempo medio de recuperación (MTTR)?
+conceptual|¿Qué es el tiempo medio entre fallos (MTBF)?
+conceptual|¿Qué es el estilo de arquitectura de microservicios?
+conceptual|¿Qué es la arquitectura de microkernel?
+seleccion|¿Cuándo conviene usar Bulkheads para aislar recursos?
+seleccion|¿Cuándo conviene el patrón Steady State?
+seleccion|¿Cuándo conviene el patrón Circuit Breaker?
+compromisos|¿Qué ventajas y desventajas tiene la arquitectura en capas?
+compromisos|¿Qué ventajas y desventajas tiene la arquitectura de microkernel?
+compromisos|¿Qué ventajas y desventajas tiene la arquitectura de pipeline?
+compromisos|¿Qué ventajas y desventajas tiene la arquitectura basada en espacio?
+compromisos|¿Qué ventajas y desventajas tiene la arquitectura basada en servicios?
+compromisos|¿Qué diferencia hay entre el particionamiento técnico y el de dominio?
+compromisos|¿Qué diferencia hay entre una arquitectura monolítica y una distribuida?
+compromisos|¿Qué diferencia hay entre MTBF y MTTR?
