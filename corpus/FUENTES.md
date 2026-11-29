@@ -1,118 +1,74 @@
 # Fuentes del corpus del agente de Arquitectura de Software
 
-Formato de cita del agente: `[ID, capítulo o página]`, por ejemplo `[F01, cap. 5, p. 80]`.
-Los datos con **(verificar)** los confirmo en la ficha oficial o en el documento.
-Licencia: `redistribuible` (corpus/redistribuible, se sube) o `solo referencia` (corpus/solo_local, NO se sube).
-Origen del listado: catálogo de la profesora (inicio de semestre) y documentación oficial.
+Este documento es la lista de fuentes con su referencia completa. La configuración que usa el código está en `corpus/corpus_config.json`, que es la fuente de verdad: si algo difiere, manda ese archivo.
 
-## Resumen y estado
+## Formato de cita del agente
 
-| ID | Fuente | Licencia | Capítulos elegidos | Texto seleccionable | Acceso legítimo |
+`[ID, p. N]`, por ejemplo `[F03, p. 98]`. **N es la página impresa en el libro o documento**, no la del visor de PDF. Se calcula como `pagina_impresa = pagina_pdf - offset_impreso`, con el desfase declarado para cada fuente.
+
+## Resumen
+
+El índice actual tiene **1.143 fragmentos** de 5 fuentes.
+
+| ID | Fuente | Idioma | Licencia | Fragmentos | Alcance indexado (páginas impresas) |
 |---|---|---|---|---|---|
-| F01 | Software Architecture in Practice | solo referencia | (elegir) | [ ] | [ ] |
-| F02 | Fundamentals of Software Architecture | solo referencia | (elegir) | [ ] | [ ] |
-| F03 | Software Architecture: The Hard Parts | solo referencia | (elegir) | [ ] | [ ] |
-| F04 | Release It! | solo referencia | (elegir) | [ ] | [ ] |
-| F05 | Building Microservices | solo referencia | (elegir) | [ ] | [ ] |
-| F06 | Site Reliability Engineering | verificar | (elegir) | [ ] | [ ] |
-| F07 | Documenting Architecture Decisions | verificar | completo | [ ] | [ ] |
-| F08 | AWS Well-Architected, Confiabilidad | verificar | (elegir) | [ ] | [ ] |
-| F09 | Azure Architecture Center, patrones | verificar | (elegir) | [ ] | [ ] |
+| F01 | Pilar de fiabilidad, AWS Well-Architected Framework | es | verificar | 156 | Introducción, definiciones y disponibilidad (1–16); interacciones en sistemas distribuidos (75–116); diseño para objetivos de disponibilidad y SLA (228–230) |
+| F02 | Site Reliability Engineering (Beyer et al.) | en | solo referencia | 63 | Cap. 3 *Embracing Risk* y cap. 4 *Service Level Objectives* (25–48) |
+| F03 | Release It!, 2.ª ed. (Nygard) | en | solo referencia | 259 | Cap. 4 *Stability Antipatterns* y cap. 5 *Stability Patterns* (31–125) |
+| F04 | Fundamentals of Software Architecture (Richards y Ford) | en | solo referencia | 607 | Caps. 1 a 19 (1–296) |
+| F07 | Software Architecture: The Hard Parts, vista previa | en | solo referencia | 58 | Cap. 1 (1–24) |
 
-## F01. Software Architecture in Practice
-- Autores: Len Bass, Paul Clements, Rick Kazman
-- Edición: 4ª edición, 2021, Addison-Wesley
-- Capítulos que usaré: disponibilidad, atributos de calidad, tácticas (verificar numeración)
-- Licencia: solo referencia
-- Cómo accedí: (biblioteca / compra / profesora)
-- Archivo local: corpus/solo_local/bass_sap_caps.pdf
-- Ficha oficial: (verificar)
-- Sirve para: atributos de calidad, tácticas de disponibilidad, evaluación
+## Referencias completas
 
-## F02. Fundamentals of Software Architecture: An Engineering Approach
-- Autores: Mark Richards, Neal Ford
-- Edición: 2ª edición, 2025, O'Reilly Media (según catálogo; verificar)
-- Capítulos que usaré: características arquitectónicas, estilos (verificar)
-- Licencia: solo referencia
-- Cómo accedí: 
-- Archivo local: corpus/solo_local/richards_ford_fsa_caps.pdf
-- Ficha oficial: (verificar)
-- Sirve para: estilos arquitectónicos, características
+**F01.** Amazon Web Services. (2026). *Pilar de fiabilidad: AWS Well-Architected Framework* (versión en español). Documentación oficial.
+- Archivo local: `corpus/solo_local/aws_wa_pilar_fiabilidad_es.pdf`.
+- Licencia: por verificar en la ficha oficial. Mientras tanto no se publica el PDF.
+- Acceso: (https://docs.aws.amazon.com/es_es/wellarchitected/latest/reliability-pillar/wellarchitected-reliability-pillar.pdf#welcome) Miercoles 25 de noviembre, 2026.
 
-## F03. Software Architecture: The Hard Parts
-- Autores: Neal Ford, Mark Richards, Pramod Sadalage, Zhamak Dehghani
-- Edición: 1ª edición, 2021, O'Reilly Media
-- Capítulos que usaré: análisis de compromisos (verificar)
-- Licencia: solo referencia
-- Cómo accedí: 
-- Archivo local: corpus/solo_local/ford_hard_parts_caps.pdf
-- Ficha oficial: (verificar)
-- Sirve para: compromisos entre atributos de calidad
+**F02.** Beyer, B., Jones, C., Petoff, J. y Murphy, N. R. (eds.). (2016). *Site Reliability Engineering: How Google Runs Production Systems*. O'Reilly Media.
+- Archivo local: `corpus/solo_local/beyer_sre_2016.pdf`.
+- Licencia: solo referencia; no se publica el PDF.
+- Acceso: Se obtuvo por medio de la biblioteca compartida en el One Drive
 
-## F04. Release It! Design and Deploy Production-Ready Software
-- Autor: Michael Nygard
-- Edición: 2ª edición, 2018, Pragmatic Bookshelf
-- Capítulos que usaré: patrones de estabilidad (verificar)
-- Licencia: solo referencia
-- Cómo accedí: 
-- Archivo local: corpus/solo_local/nygard_release_it_caps.pdf
-- Ficha oficial: (verificar)
-- Sirve para: circuit breaker, bulkhead, timeouts, resiliencia
+**F03.** Nygard, M. T. (2018). *Release It! Design and Deploy Production-Ready Software* (2.ª ed.). The Pragmatic Bookshelf.
+- Archivo local: `corpus/solo_local/nygard_release_it_2018.pdf`.
+- Licencia: solo referencia; no se publica el PDF.
+- Acceso: Se obtuvo por medio de la biblioteca compartida en el One Drive
 
-## F05. Building Microservices
-- Autor: Sam Newman
-- Edición: 2ª edición, 2021, O'Reilly Media
-- Capítulos que usaré: (verificar)
-- Licencia: solo referencia
-- Cómo accedí: 
-- Archivo local: corpus/solo_local/newman_microservices_caps.pdf
-- Ficha oficial: (verificar)
-- Sirve para: microservicios, descomposición, comunicación
+**F04.** Richards, M. y Ford, N. (2020). *Fundamentals of Software Architecture: An Engineering Approach*. O'Reilly Media.
+- Archivo local: `corpus/solo_local/richards_ford_fundamentals_sa.pdf`.
+- Licencia: solo referencia; no se publica el PDF.
+- Acceso: Se obtuvo por medio de la biblioteca compartida en el One Drive
 
-## F06. Site Reliability Engineering: How Google Runs Production Systems
-- Autores: Betsy Beyer, Chris Jones, Jennifer Petoff, Niall Richard Murphy (eds.)
-- Edición: 1ª edición, 2016, O'Reilly Media
-- Capítulos que usaré: riesgo y SLOs (verificar)
-- URL: (verificar; versión en línea)
-- Licencia: (verificar)
-- Archivo local: corpus/____/sre_book_caps.pdf
-- Sirve para: disponibilidad, SLOs, presupuesto de errores
+**F07.** Ford, N., Richards, M., Sadalage, P. y Dehghani, Z. (2021). *Software Architecture: The Hard Parts: Modern Trade-Off Analyses for Distributed Architectures* (vista previa del capítulo 1). O'Reilly Media.
+- Archivo local: `corpus/solo_local/ford_hard_parts_preview.pdf`.
+- Licencia: solo referencia; no se publica el PDF.
+- Acceso: (https://api.pageplace.de/preview/DT0400.9781492086864_A49444518/preview-9781492086864_A49444518.pdf) Miercoles 25 de noviembre, 2026.
 
-## F07. Documenting Architecture Decisions
-- Autor: Michael Nygard
-- Año y sitio: 2011, blog de Cognitect
-- URL: (verificar)
-- Licencia: (verificar)
-- Archivo local: corpus/____/nygard_adr_2011.pdf
-- Sirve para: formato de ADR
+## Procedimiento de carga local (los PDF no están en el repositorio)
 
-## F08. AWS Well-Architected Framework, pilar de Confiabilidad
-- Organización: Amazon Web Services
-- Versión y fecha: (verificar)
-- URL: (verificar)
-- Licencia: (verificar)
-- Archivo local: corpus/____/aws_wa_confiabilidad.pdf
-- Sirve para: confiabilidad, redundancia, disponibilidad
+La carpeta `corpus/solo_local/` está excluida de Git porque el material no es redistribuible.
 
-## F09. Azure Architecture Center, patrones de diseño en la nube
-- Organización: Microsoft
-- Patrones que usaré: (elegir 5 a 8)
-- URL: (verificar)
-- Licencia: (verificar)
-- Archivo local: corpus/____/azure_patrones.pdf
-- Sirve para: patrones y sus compromisos
+1. Obtén legítimamente cada documento de la tabla anterior.
+2. Guárdalo en `corpus/solo_local/` con **exactamente** el nombre indicado en «Archivo local».
+3. Comprueba la lectura: `python3 src/leer_pdfs.py`. No debe aparecer «archivo no encontrado» y las páginas casi vacías deben ser pocas.
+4. Construye el índice: `python3 src/ingesta.py`. Debe dar 1.143 fragmentos (156 + 63 + 259 + 607 + 58).
+5. Verifica una cita: abre el libro en la página impresa que el agente reporta y confirma que el texto coincide. Si no, revisa `offset_impreso` de esa fuente.
 
----
-## Documentos propios (ADR del estudiante)
+## Fuentes consideradas y no incluidas
 
-| ID | Título | Archivo |
-|---|---|---|
-| F10 | ADR-001: selección del modelo base | corpus/redistribuible/adr_001_modelo.md |
-| F11 | ADR-002: fragmentación e indexación | corpus/redistribuible/adr_002_chunking.md |
-| F12 | ADR-003: criterio de la lógica de decisión | corpus/redistribuible/adr_003_decision.md |
-
-## Fuentes descartadas
-
-| Documento | Motivo |
+| Fuente | Motivo |
 |---|---|
-| | |
+| *Software Architecture in Practice* (Bass, Clements, Kazman), extracto | El archivo trae solo portada e índices, sin capítulos |
+| Azure Architecture Center: 8 patrones de diseño (antes F05) | No se obtuvieron los PDF; se retiró del corpus por tiempo |
+| *Documenting Architecture Decisions* (Nygard, 2011) (antes F06) | No se obtuvo el PDF; se retiró del corpus por tiempo |
+
+Las fuentes retiradas no intervienen en ninguna medición. Los registros de decisión del propio agente están en `docs/adr/` y no forman parte del índice.
+
+## Historial de cambios del corpus
+
+| Fecha | Cambio | Motivo |
+|---|---|---|
+| 2026-11-22 | Versión inicial: 986 fragmentos | Primera medición (v1) |
+| 2026-11-27/28 | F04 pasa de los caps. 4–19 a los caps. 1–19: 1.143 fragmentos | «¿Qué es arquitectura de software?» fue rechazada porque la definición está en el cap. 1. Medición v2 |
+| 2026-11-28 | Se retiran F05 y F06 de la configuración | No tenían PDF ni fragmentos en el índice |
