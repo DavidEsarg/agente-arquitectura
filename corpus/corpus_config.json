@@ -1,5 +1,5 @@
 {
-  "version": "2026-11-22",
+  "version": "2026-11-28",
   "convencion_paginas": "paginas_pdf son rangos [inicio, fin] inclusivos, contando desde 1 como el visor de PDF. pagina_impresa = pagina_pdf - offset_impreso.",
   "fuentes": [
     {
@@ -12,7 +12,20 @@
       "archivo": "corpus/solo_local/aws_wa_pilar_fiabilidad_es.pdf",
       "licencia": "verificar",
       "offset_impreso": 6,
-      "paginas_pdf": [[7, 22], [81, 122], [234, 236]],
+      "paginas_pdf": [
+        [
+          7,
+          22
+        ],
+        [
+          81,
+          122
+        ],
+        [
+          234,
+          236
+        ]
+      ],
       "secciones": "Introduccion, definiciones y disponibilidad (impr. 1-16); interacciones en sistemas distribuidos (impr. 75-116); diseno para objetivos de disponibilidad y SLA (impr. 228-230)"
     },
     {
@@ -25,7 +38,12 @@
       "archivo": "corpus/solo_local/beyer_sre_2016.pdf",
       "licencia": "solo_referencia",
       "offset_impreso": 26,
-      "paginas_pdf": [[51, 74]],
+      "paginas_pdf": [
+        [
+          51,
+          74
+        ]
+      ],
       "secciones": "Cap. 3 Embracing Risk y cap. 4 Service Level Objectives (impr. 25-48)"
     },
     {
@@ -38,7 +56,12 @@
       "archivo": "corpus/solo_local/nygard_release_it_2018.pdf",
       "licencia": "solo_referencia",
       "offset_impreso": 12,
-      "paginas_pdf": [[43, 137]],
+      "paginas_pdf": [
+        [
+          43,
+          137
+        ]
+      ],
       "secciones": "Cap. 4 Stability Antipatterns y cap. 5 Stability Patterns (impr. 31-125)"
     },
     {
@@ -51,40 +74,13 @@
       "archivo": "corpus/solo_local/richards_ford_fundamentals_sa.pdf",
       "licencia": "solo_referencia",
       "offset_impreso": 20,
-      "paginas_pdf": [[75, 118], [139, 316]],
-      "secciones": "Caps. 4-7 caracteristicas de arquitectura (impr. 55-98); caps. 9-19 estilos arquitectonicos, como elegir uno y decisiones (impr. 119-296)"
-    },
-    {
-      "id": "F05",
-      "titulo": "Azure Architecture Center: patrones de diseno en la nube",
-      "autor": "Microsoft",
-      "anio": 2026,
-      "idioma": "es",
-      "tipo": "documentacion_oficial_web",
-      "licencia": "verificar",
-      "paginas_pdf": null,
-      "patrones": [
-        {"patron": "Disyuntor (Circuit Breaker)", "url": "https://learn.microsoft.com/es-es/azure/architecture/patterns/circuit-breaker", "archivo": "corpus/solo_local/azure_circuit_breaker.pdf"},
-        {"patron": "Reintentar (Retry)", "url": "https://learn.microsoft.com/es-es/azure/architecture/patterns/retry", "archivo": "corpus/solo_local/azure_retry.pdf"},
-        {"patron": "Mamparo (Bulkhead)", "url": "https://learn.microsoft.com/es-es/azure/architecture/patterns/bulkhead", "archivo": "corpus/solo_local/azure_bulkhead.pdf"},
-        {"patron": "CQRS", "url": "https://learn.microsoft.com/es-es/azure/architecture/patterns/cqrs", "archivo": "corpus/solo_local/azure_cqrs.pdf"},
-        {"patron": "Saga", "url": "https://learn.microsoft.com/es-es/azure/architecture/patterns/saga", "archivo": "corpus/solo_local/azure_saga.pdf"},
-        {"patron": "Cache-Aside", "url": "https://learn.microsoft.com/es-es/azure/architecture/patterns/cache-aside", "archivo": "corpus/solo_local/azure_cache_aside.pdf"},
-        {"patron": "Higuera estranguladora (Strangler Fig)", "url": "https://learn.microsoft.com/es-es/azure/architecture/patterns/strangler-fig", "archivo": "corpus/solo_local/azure_strangler_fig.pdf"},
-        {"patron": "Publicador-suscriptor", "url": "https://learn.microsoft.com/es-es/azure/architecture/patterns/publisher-subscriber", "archivo": "corpus/solo_local/azure_pub_sub.pdf"}
-      ]
-    },
-    {
-      "id": "F06",
-      "titulo": "Documenting Architecture Decisions",
-      "autor": "Michael Nygard",
-      "anio": 2011,
-      "idioma": "en",
-      "tipo": "articulo",
-      "archivo": "corpus/solo_local/nygard_adr_2011.pdf",
-      "licencia": "verificar",
-      "paginas_pdf": null,
-      "secciones": "Articulo completo"
+      "paginas_pdf": [
+        [
+          21,
+          316
+        ]
+      ],
+      "secciones": "Caps. 1-19: introduccion, caracteristicas de arquitectura, modularidad, estilos arquitectonicos y decisiones (impr. 1-296)"
     },
     {
       "id": "F07",
@@ -96,11 +92,27 @@
       "archivo": "corpus/solo_local/ford_hard_parts_preview.pdf",
       "licencia": "solo_referencia",
       "offset_impreso": 18,
-      "paginas_pdf": [[19, 42]],
+      "paginas_pdf": [
+        [
+          19,
+          42
+        ]
+      ],
       "secciones": "Cap. 1 What Happens When There Are No Best Practices (impr. 1-24)"
     }
   ],
   "descartadas": [
-    {"archivo": "bass_sap_extracto_descartado.pdf", "motivo": "Solo trae portada e indices, sin capitulos"}
+    {
+      "archivo": "bass_sap_extracto_descartado.pdf",
+      "motivo": "Solo trae portada e indices, sin capitulos"
+    },
+    {
+      "archivo": "azure_*.pdf (F05: 8 patrones del Azure Architecture Center)",
+      "motivo": "No se obtuvieron los PDF; se retira del corpus por tiempo. No interviene en las mediciones"
+    },
+    {
+      "archivo": "nygard_adr_2011.pdf (F06: Documenting Architecture Decisions)",
+      "motivo": "No se obtuvo el PDF; se retira del corpus por tiempo. No interviene en las mediciones"
+    }
   ]
 }
