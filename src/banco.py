@@ -61,8 +61,13 @@ def similitud(a, b):
 
 
 # ---------- 1. borradores ----------
+def _sin_modelo(prompt):
+    """Hace fallar la reescritura de la consulta: así solo se busca con la pregunta original."""
+    raise RuntimeError("reescritura desactivada")
+
+
 def generar_borradores(llm=None, buscar=None, banco=None, ruta_preguntas=RUTA_PREGUNTAS,
-                       ruta_borradores=RUTA_BORRADORES, mostrar=print):
+                       ruta_borradores=RUTA_BORRADORES, mostrar=print, reescribir_consulta=True):
     llm = llm or _llm_real
     buscar = buscar or _buscar_real
     banco = cargar_banco() if banco is None else banco
@@ -78,7 +83,7 @@ def generar_borradores(llm=None, buscar=None, banco=None, ruta_preguntas=RUTA_PR
         borrador = {"id": siguiente_id(tipo, usados), "tipo": tipo, "pregunta": pregunta,
                     "respuesta": "", "estado": "pendiente", "fragmentos": []}
         try:
-            fragmentos, _ = recuperar(pregunta, buscar, llm)
+            fragmentos, _ = recuperar(pregunta, buscar, llm if reescribir_consulta else _sin_modelo)
             borrador["fragmentos"] = [{"fuente_id": f["fuente_id"], "pagina_impresa": f["pagina_impresa"],
                                        "texto": f["texto"]} for f in fragmentos]
             if not fragmentos:
@@ -144,6 +149,12 @@ def leer_revision(ruta=RUTA_REVISION):
     return resultado
 
 
+def por_revisar(borradores, banco):
+    """Borradores que todavía no están en el banco (lo ya aprobado no se vuelve a mostrar)."""
+    ids = {e["id"] for e in banco}
+    return [b for b in borradores if b["id"] not in ids]
+
+
 # ---------- 3. consolidar ----------
 def consolidar(ruta_revision=RUTA_REVISION, ruta_banco=RUTA_BANCO, ruta_calculo=RUTA_CALCULO,
                mostrar=print):
@@ -159,6 +170,74 @@ def consolidar(ruta_revision=RUTA_REVISION, ruta_banco=RUTA_BANCO, ruta_calculo=
             agregar_jsonl(ruta_banco, e); ids.add(e["id"]); nuevos += 1
     mostrar(f"Agregadas al banco: {nuevos} entradas. Total ahora: {len(leer_jsonl(ruta_banco))}")
     return nuevos
+
+
+# ---------- 3b. normalizar el formato ----------
+PATRON_CITA_TEXTO = re.compile(r"(F\d{2})\s*,\s*p\.\s*(\d+(?:\s*[-–]\s*\d+)?)")
+PATRON_ROTULO = re.compile(r"(?i)\b(?:fuentes?|referencias?)\s*:")
+PATRON_APA = re.compile(r"\(\d{4}[a-z]?\)\.")
+
+
+def _citas_en(texto):
+    """Citas [F04, p. 3] del texto, sin repetir y en orden de aparición."""
+    vistas = []
+    for fuente, pagina in PATRON_CITA_TEXTO.findall(texto):
+        pagina = re.sub(r"\s*[-–]\s*", "-", pagina)
+        cita = f"[{fuente}, p. {pagina}]"
+        if cita not in vistas:
+            vistas.append(cita)
+    return vistas
+
+
+def _inicio_de_fuentes(t):
+    """Último rótulo «Fuentes:» que abre una sección (al inicio de línea o tras un punto),
+    no el que aparece en medio de una frase («según las fuentes: ...»)."""
+    ultimo = None
+    for m in PATRON_ROTULO.finditer(t):
+        antes = t[:m.start()].rstrip(" \t")
+        if not antes or antes.endswith(("\n", ".", "]", ")")):
+            ultimo = m
+    return ultimo
+
+
+def normalizar_respuesta(texto):
+    """Deja la respuesta con el cuerpo y, al final, una línea «Fuentes: [..], [..]».
+
+    Quita negritas, descarta la sección de fuentes original (incluidas las referencias
+    bibliográficas tipo APA que algunos modelos añaden) y la reconstruye con las citas
+    [ID, p. N] que la propia respuesta ya incluye: no inventa fuentes.
+    """
+    t = texto.replace("\r\n", "\n").strip()
+    t = re.sub(r"\*\*|__", "", t)
+    m = _inicio_de_fuentes(t)
+    cuerpo = t[:m.start()].rstrip() if m else t
+    lineas = cuerpo.split("\n")
+    while lineas and (not lineas[-1].strip() or (PATRON_APA.search(lineas[-1]) and "[F" not in lineas[-1])):
+        lineas.pop()                                  # referencias APA sueltas al final
+    cuerpo = "\n".join(lineas).rstrip()
+    citas = _citas_en(t)
+    if not cuerpo or not citas:
+        return t
+    return cuerpo + "\n\nFuentes: " + ", ".join(citas)
+
+
+def normalizar_banco(ruta_banco=RUTA_BANCO, mostrar=print):
+    import shutil
+    ruta = Path(ruta_banco)
+    shutil.copy(ruta, ruta.with_name(ruta.stem + ".antes_de_normalizar.jsonl"))
+    cambiados = 0
+    entradas = leer_jsonl(ruta)
+    for e in entradas:
+        if e["tipo"] == "calculo":
+            continue
+        nuevo = normalizar_respuesta(e["respuesta"])
+        if nuevo != e["respuesta"]:
+            e["respuesta"] = nuevo
+            cambiados += 1
+    ruta.write_text("".join(json.dumps(e, ensure_ascii=False) + "\n" for e in entradas), encoding="utf-8")
+    mostrar(f"Entradas con el formato corregido: {cambiados} de {len(entradas)}. "
+            f"Copia previa: {ruta.stem}.antes_de_normalizar.jsonl")
+    return cambiados
 
 
 # ---------- 4. verificar ----------
@@ -207,12 +286,18 @@ def verificar(ruta_banco=RUTA_BANCO, rutas_separacion=RUTAS_SEPARACION, minimo=1
 if __name__ == "__main__":
     comando = sys.argv[1] if len(sys.argv) > 1 else ""
     if comando == "borradores":
-        generar_borradores()
+        generar_borradores(reescribir_consulta="--sin-reescritura" not in sys.argv)
     elif comando == "revision":
-        n = escribir_revision(leer_jsonl(RUTA_BORRADORES))
-        print(f"Revisión generada con {n} borradores: {RUTA_REVISION}")
+        if RUTA_REVISION.exists() and "--forzar" not in sys.argv:
+            print("Ya existe docs/revision_borradores.md. Volver a generarlo borraría tus ediciones y "
+                  "aprobaciones.\nSi estás seguro, ejecuta: python3 src/banco.py revision --forzar")
+        else:
+            n = escribir_revision(por_revisar(leer_jsonl(RUTA_BORRADORES), leer_jsonl(RUTA_BANCO)))
+            print(f"Revisión generada con {n} borradores: {RUTA_REVISION}")
     elif comando == "consolidar":
         consolidar()
+    elif comando == "normalizar":
+        normalizar_banco()
     elif comando == "verificar":
         verificar()
     else:

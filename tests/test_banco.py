@@ -95,3 +95,65 @@ def test_verificar_banco_correcto_sin_problemas(tmp_path):
     banco.agregar_jsonl(ruta, {"id": "ej-conc-001", "tipo": "conceptual", "pregunta": "¿Qué es A?",
                                "respuesta": "Algo [F01, p. 2].\n\nFuentes: [F01, p. 2]"})
     assert banco.verificar(ruta, [], minimo=1, mostrar=lambda *a: None) == []
+
+def test_sin_reescritura_usa_una_llamada_por_pregunta(tmp_path):
+    llamadas = []
+
+    def llm_contador(prompt):
+        llamadas.append(prompt)
+        return llm_falso(prompt)
+
+    p = preparar(tmp_path, ["conceptual|¿Qué es A?", "conceptual|¿Qué es B?"])
+    banco.generar_borradores(llm_contador, buscar_falso, [], p, tmp_path / "b1.jsonl",
+                             mostrar=lambda *a: None, reescribir_consulta=False)
+    assert len(llamadas) == 2                  # solo la redacción de cada borrador
+    llamadas.clear()
+    banco.generar_borradores(llm_contador, buscar_falso, [], p, tmp_path / "b2.jsonl",
+                             mostrar=lambda *a: None, reescribir_consulta=True)
+    assert len(llamadas) == 4                  # reescritura + redacción
+
+
+def test_por_revisar_excluye_lo_ya_consolidado():
+    borradores = [{"id": "ej-conc-003", "estado": "pendiente"}, {"id": "ej-conc-004", "estado": "pendiente"}]
+    assert [b["id"] for b in banco.por_revisar(borradores, [{"id": "ej-conc-003"}])] == ["ej-conc-004"]
+
+
+def test_normaliza_fuentes_pegada_al_parrafo():
+    r = banco.normalizar_respuesta("Es una medida [F02, p. 38]. Fuentes: [F02, p. 38]")
+    assert r == "Es una medida [F02, p. 38].\n\nFuentes: [F02, p. 38]"
+
+
+def test_normaliza_negritas_y_singular():
+    r = banco.normalizar_respuesta("Texto [F04, p. 3].\n\n**Fuente:** [F04, p. 3]")
+    assert r == "Texto [F04, p. 3].\n\nFuentes: [F04, p. 3]"
+
+
+def test_construye_fuentes_con_las_citas_del_texto_sin_repetir():
+    r = banco.normalizar_respuesta("Uno [F04, p. 3]. Dos [F03, p. 97–98]. Tres [F04, p. 3].")
+    assert r.endswith("\n\nFuentes: [F04, p. 3], [F03, p. 97-98]")
+
+
+def test_no_toca_lo_que_ya_esta_bien_ni_inventa_fuentes():
+    ok = "Texto [F01, p. 2].\n\nFuentes: [F01, p. 2]"
+    assert banco.normalizar_respuesta(ok) == ok
+    assert banco.normalizar_respuesta("Texto sin ninguna cita") == "Texto sin ninguna cita"
+
+
+def test_la_palabra_fuentes_dentro_del_texto_no_se_confunde():
+    r = banco.normalizar_respuesta("Según las fuentes: el SLO es un objetivo [F02, p. 38] y se mide.")
+    assert r.startswith("Según las fuentes: el SLO es un objetivo [F02, p. 38] y se mide.")
+    assert r.endswith("\n\nFuentes: [F02, p. 38]")
+
+
+def test_normalizar_banco_hace_copia_y_no_toca_el_calculo(tmp_path):
+    ruta = tmp_path / "banco.jsonl"
+    banco.agregar_jsonl(ruta, {"id": "ej-conc-001", "tipo": "conceptual", "pregunta": "p",
+                               "respuesta": "Algo [F01, p. 2]. Fuentes: [F01, p. 2]"})
+    calc = {"id": "ej-calc-001", "tipo": "calculo", "pregunta": "q",
+            "respuesta": '{"tipo": "serie", "componentes": [0.9, 0.9]}'}
+    banco.agregar_jsonl(ruta, calc)
+    assert banco.normalizar_banco(ruta, mostrar=lambda *a: None) == 1
+    assert (tmp_path / "banco.antes_de_normalizar.jsonl").exists()
+    entradas = banco.leer_jsonl(ruta)
+    assert entradas[0]["respuesta"].endswith("\n\nFuentes: [F01, p. 2]") and entradas[1] == calc
+    assert banco.verificar(ruta, [], minimo=1, mostrar=lambda *a: None) == []

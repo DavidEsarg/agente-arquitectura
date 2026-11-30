@@ -105,7 +105,7 @@ def test_error_del_modelo_no_rompe_el_agente(tmp_path):
 def test_elegir_ejemplos_filtra_por_tipo():
     ej = agent.elegir_ejemplos("calculo", "disponibilidad en serie", BANCO, n=2)
     assert len(ej) == 2 and all(e["tipo"] == "calculo" for e in ej)
-    assert agent.elegir_ejemplos("compromisos", "algo", BANCO) == []
+    assert agent.elegir_ejemplos("tipo_que_no_existe", "algo", BANCO) == []
 
 
 
