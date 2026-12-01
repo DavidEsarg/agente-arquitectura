@@ -1,0 +1,41 @@
+{
+  "fecha": "2026-11-28T05:54:10+00:00",
+  "usuario": null,
+  "pregunta": "¿Cuál es la receta de las arepas?",
+  "clasificacion": {
+    "tipo": "conceptual",
+    "accion": "rag",
+    "regla": "R6_por_defecto",
+    "razon": "Ninguna regla coincidió; se busca en el corpus"
+  },
+  "consulta_reescrita": "arepas recipe culinary instructions",
+  "fragmentos": [
+    {
+      "fuente_id": "F01",
+      "pagina_impresa": 80,
+      "distancia": 0.18
+    },
+    {
+      "fuente_id": "F04",
+      "pagina_impresa": 69,
+      "distancia": 0.186
+    },
+    {
+      "fuente_id": "F01",
+      "pagina_impresa": 116,
+      "distancia": 0.188
+    },
+    {
+      "fuente_id": "F07",
+      "pagina_impresa": 19,
+      "distancia": 0.191
+    }
+  ],
+  "ejemplos_usados": [
+    "ej-conc-001",
+    "ej-conc-002"
+  ],
+  "decision_final": "rechazo_por_modelo",
+  "respuesta": "No encuentro esa información en el corpus. Puedo ayudarte con conceptos, estilos y patrones de arquitectura, compromisos entre atributos de calidad y cálculos de disponibilidad.",
+  "latencia_s": 1.23
+}

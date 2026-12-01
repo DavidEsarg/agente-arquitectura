@@ -1,0 +1,38 @@
+{
+  "fecha": "2026-11-28T05:53:26+00:00",
+  "usuario": null,
+  "pregunta": "¿Cuáles son las ventajas y desventajas del modelo basado en eventos frente al basado en solicitudes?",
+  "clasificacion": {
+    "tipo": "compromisos",
+    "accion": "rag",
+    "regla": "R3_compromisos",
+    "razon": "Pide comparar o evaluar ventajas y desventajas"
+  },
+  "consulta_reescrita": "Event-driven architecture vs request-response architecture pros and cons",
+  "fragmentos": [
+    {
+      "fuente_id": "F04",
+      "pagina_impresa": 179,
+      "distancia": 0.1
+    },
+    {
+      "fuente_id": "F04",
+      "pagina_impresa": 207,
+      "distancia": 0.111
+    },
+    {
+      "fuente_id": "F04",
+      "pagina_impresa": 206,
+      "distancia": 0.117
+    },
+    {
+      "fuente_id": "F04",
+      "pagina_impresa": 196,
+      "distancia": 0.117
+    }
+  ],
+  "ejemplos_usados": [],
+  "decision_final": "respuesta_con_fragmentos",
+  "respuesta": "Las ventajas del modelo basado en eventos frente al de solicitudes incluyen una mejor respuesta a contenido dinámico, mayor escalabilidad, elasticidad, agilidad, adaptabilidad, rendimiento, toma de decisiones en tiempo real y reacción a la conciencia situacional [F04, p. 207]. Sus desventajas abarcan que solo soporta consistencia eventual, ofrece menor control sobre el flujo de procesamiento y menor certeza sobre el resultado del flujo de eventos [F04, p. 207]. Además, este modelo resulta difícil de probar y depurar [F04, p. 207].\n\nFuentes: [F04, p. 207]",
+  "latencia_s": 15.72
+}

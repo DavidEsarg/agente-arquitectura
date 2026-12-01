@@ -1,4 +1,4 @@
-"""Conexión con el modelo de lenguaje (Gemini). Es el único archivo que conoce al proveedor."""
+
 import os
 
 from dotenv import load_dotenv
@@ -19,16 +19,26 @@ def _llamar(modelo, prompt):
     return r.text or ""
 
 
+def _modelos():
+    """Modelos en orden de preferencia.
+
+    LLM_MODELOS="a,b,c" tiene prioridad; si no existe se usan LLM_MODEL y LLM_MODEL_RESPALDO.
+    """
+    lista = os.getenv("LLM_MODELOS")
+    if lista:
+        return [m.strip() for m in lista.split(",") if m.strip()]
+    return [m for m in (os.getenv("LLM_MODEL"), os.getenv("LLM_MODEL_RESPALDO")) if m]
+
+
 def generar(prompt):
-    """Pide una respuesta al modelo principal; si falla, prueba con el de respaldo."""
-    principal = os.getenv("LLM_MODEL")
-    respaldo = os.getenv("LLM_MODEL_RESPALDO")
-    try:
-        return _llamar(principal, prompt)
-    except Exception:
-        if not respaldo:
-            raise
-        return _llamar(respaldo, prompt)
+    """Pide una respuesta al primer modelo; si falla (cuota, tiempo, saturación) prueba el siguiente."""
+    ultimo_error = None
+    for modelo in _modelos():
+        try:
+            return _llamar(modelo, prompt)
+        except Exception as e:
+            ultimo_error = e
+    raise ultimo_error or RuntimeError("No hay modelos configurados: define LLM_MODELOS o LLM_MODEL")
 
 
 if __name__ == "__main__":

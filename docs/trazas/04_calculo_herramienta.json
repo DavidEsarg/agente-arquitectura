@@ -1,0 +1,36 @@
+{
+  "fecha": "2026-11-28T05:54:08+00:00",
+  "usuario": null,
+  "pregunta": "Calcula la disponibilidad de una aplicación con dos dependencias estrictas en serie, una al 99.99% y otra al 99.95%",
+  "clasificacion": {
+    "tipo": "calculo",
+    "accion": "herramienta",
+    "regla": "R1_calculo",
+    "razon": "Contiene un valor de disponibilidad y una palabra de cálculo"
+  },
+  "decision_final": "herramienta",
+  "ejemplos_usados": [
+    "ej-calc-002",
+    "ej-calc-003",
+    "ej-calc-001"
+  ],
+  "herramienta": {
+    "nombre": "calcular_disponibilidad",
+    "entrada": {
+      "tipo": "serie",
+      "componentes": [
+        0.9999,
+        0.9995
+      ]
+    },
+    "salida": {
+      "ok": true,
+      "disponibilidad": 0.9994000500000001,
+      "porcentaje": 99.94001,
+      "caida_minutos_anio": 315.33,
+      "caida_horas_anio": 5.26
+    }
+  },
+  "respuesta": "Disponibilidad total: 99.94001 % (unas 5.26 horas de caída al año, 315.33 min).\nFórmulas: en serie A = A1 × A2 × … × An; en paralelo A = 1 − (1−A1) × (1−A2) × … × (1−An).\nFuentes: [F01, p. 11-12]",
+  "latencia_s": 0.61
+}

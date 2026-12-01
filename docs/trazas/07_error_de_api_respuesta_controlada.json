@@ -1,0 +1,20 @@
+{
+  "fecha": "2026-11-28T15:56:59+00:00",
+  "usuario": null,
+  "pregunta": "Calcula la disponibilidad de una aplicación con dos dependencias estrictas en serie, una al 99.99% y otra al 99.95%",
+  "clasificacion": {
+    "tipo": "calculo",
+    "accion": "herramienta",
+    "regla": "R1_calculo",
+    "razon": "Contiene un valor de disponibilidad y pide un cálculo o describe componentes"
+  },
+  "decision_final": "herramienta",
+  "ejemplos_usados": [
+    "ej-calc-002",
+    "ej-calc-003",
+    "ej-calc-001"
+  ],
+  "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+  "respuesta": "Tuve un problema técnico al responder. Intenta de nuevo en un momento.",
+  "latencia_s": 2.45
+}

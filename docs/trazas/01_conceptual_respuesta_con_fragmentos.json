@@ -1,0 +1,41 @@
+{
+  "fecha": "2026-11-28T05:52:45+00:00",
+  "usuario": null,
+  "pregunta": "¿Qué es un quantum de arquitectura?",
+  "clasificacion": {
+    "tipo": "conceptual",
+    "accion": "rag",
+    "regla": "R5_conceptual",
+    "razon": "Pide una definición o explicación"
+  },
+  "consulta_reescrita": "architectural quantum software architecture definition",
+  "fragmentos": [
+    {
+      "fuente_id": "F04",
+      "pagina_impresa": 92,
+      "distancia": 0.11
+    },
+    {
+      "fuente_id": "F04",
+      "pagina_impresa": 95,
+      "distancia": 0.119
+    },
+    {
+      "fuente_id": "F04",
+      "pagina_impresa": 93,
+      "distancia": 0.121
+    },
+    {
+      "fuente_id": "F07",
+      "pagina_impresa": 3,
+      "distancia": 0.124
+    }
+  ],
+  "ejemplos_usados": [
+    "ej-conc-001",
+    "ej-conc-002"
+  ],
+  "decision_final": "respuesta_con_fragmentos",
+  "respuesta": "Es un artefacto desplegable de forma independiente que posee una alta cohesión funcional y connascencia síncrona [F04, p. 92]. Incluye todos los componentes necesarios para funcionar de manera autónoma respecto a otras partes de la arquitectura [F04, p. 93].\n\nFuentes: [F04, p. 92], [F04, p. 93]",
+  "latencia_s": 15.64
+}

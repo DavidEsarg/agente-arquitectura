@@ -1,0 +1,14 @@
+{
+    "fecha": "2026-11-29T07:34:51+00:00",
+    "usuario": null,
+    "pregunta": "Hola",
+    "clasificacion": {
+        "tipo": "saludo",
+        "accion": "directo",
+        "regla": "R2_saludo",
+        "razon": "La frase completa es un saludo o una petición de ayuda"
+    },
+    "decision_final": "respuesta_directa",
+    "respuesta": "Hola. Soy un asistente de arquitectura de software. Puedo explicar conceptos, ayudarte a elegir estilos o patrones, comparar compromisos y calcular la disponibilidad de sistemas en serie y en paralelo. Respondo con fuentes del corpus.",
+    "latencia_s": 0.0
+}

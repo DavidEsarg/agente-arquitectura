@@ -1,0 +1,43 @@
+{
+  "fecha": "2026-11-28T05:54:10+00:00",
+  "usuario": null,
+  "pregunta": "Un balanceador al 99.99% está delante de dos servidores al 99.9% en paralelo, y después hay una base de datos al 99.95%. Calcula la disponibilidad total",
+  "clasificacion": {
+    "tipo": "calculo",
+    "accion": "herramienta",
+    "regla": "R1_calculo",
+    "razon": "Contiene un valor de disponibilidad y una palabra de cálculo"
+  },
+  "decision_final": "herramienta",
+  "ejemplos_usados": [
+    "ej-calc-003",
+    "ej-calc-002",
+    "ej-calc-001"
+  ],
+  "herramienta": {
+    "nombre": "calcular_disponibilidad",
+    "entrada": {
+      "tipo": "serie",
+      "componentes": [
+        0.9999,
+        {
+          "tipo": "paralelo",
+          "componentes": [
+            0.999,
+            0.999
+          ]
+        },
+        0.9995
+      ]
+    },
+    "salida": {
+      "ok": true,
+      "disponibilidad": 0.99939905059995,
+      "porcentaje": 99.93991,
+      "caida_minutos_anio": 315.86,
+      "caida_horas_anio": 5.26
+    }
+  },
+  "respuesta": "Disponibilidad total: 99.93991 % (unas 5.26 horas de caída al año, 315.86 min).\nFórmulas: en serie A = A1 × A2 × … × An; en paralelo A = 1 − (1−A1) × (1−A2) × … × (1−An).\nFuentes: [F01, p. 11-12]",
+  "latencia_s": 0.52
+}

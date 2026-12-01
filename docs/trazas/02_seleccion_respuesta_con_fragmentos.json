@@ -1,0 +1,40 @@
+{
+  "fecha": "2026-11-28T05:53:09+00:00",
+  "usuario": null,
+  "pregunta": "¿Cuándo conviene una arquitectura en capas?",
+  "clasificacion": {
+    "tipo": "seleccion",
+    "accion": "rag",
+    "regla": "R4_seleccion",
+    "razon": "Pregunta cuándo o cuál estilo o patrón usar"
+  },
+  "consulta_reescrita": "When to use layered architecture best practices benefits",
+  "fragmentos": [
+    {
+      "fuente_id": "F07",
+      "pagina_impresa": 10,
+      "distancia": 0.117
+    },
+    {
+      "fuente_id": "F04",
+      "pagina_impresa": 139,
+      "distancia": 0.118
+    },
+    {
+      "fuente_id": "F04",
+      "pagina_impresa": 138,
+      "distancia": 0.123
+    },
+    {
+      "fuente_id": "F04",
+      "pagina_impresa": 133,
+      "distancia": 0.124
+    }
+  ],
+  "ejemplos_usados": [
+    "ej-sel-001"
+  ],
+  "decision_final": "respuesta_con_fragmentos",
+  "respuesta": "La arquitectura en capas conviene para aplicaciones o sitios web pequeños y sencillos, así como para situaciones con presupuestos y tiempos muy ajustados [F04, p. 139]. También resulta una buena opción inicial cuando el arquitecto sigue analizando las necesidades del negocio y aún no sabe qué estilo elegir [F04, p. 139]. Asimismo, funciona como punto de partida útil para la mayoría de las aplicaciones cuando se desconoce el estilo definitivo que se utilizará [F04, p. 138].\n\nFuentes: [F04, p. 138], [F04, p. 139]",
+  "latencia_s": 1.47
+}
