@@ -1,0 +1,50 @@
+
+=== VERIFICACIÓN DE SEPARACIÓN ===
+Ejemplos: 105
+Preguntas de evaluación: 19
+Preguntas de comparación: 10
+Coincidencias exactas: 0
+
+Candidatas para revisión manual: 8
+
+ID: cmp-09
+Similitud: 0.69
+Evaluación: Calcula la disponibilidad de tres componentes en serie al 99.99%, 99.95% y 99.9%
+Banco: Calcula la disponibilidad de tres servicios en serie al 99.3%, 99.6% y 99.9%
+
+ID: cmp-09
+Similitud: 0.61
+Evaluación: Calcula la disponibilidad de tres componentes en serie al 99.99%, 99.95% y 99.9%
+Banco: Calcula la disponibilidad de tres servidores al 99% en paralelo y una base de datos al 99.9% en serie
+
+ID: cmp-09
+Similitud: 0.61
+Evaluación: Calcula la disponibilidad de tres componentes en serie al 99.99%, 99.95% y 99.9%
+Banco: Calcula la disponibilidad de un pipeline de tres etapas en serie al 99.8%, 99.6% y 99.9%
+
+ID: cmp-02
+Similitud: 0.60
+Evaluación: ¿Qué es el objetivo de tiempo de recuperación (RTO)?
+Banco: ¿Qué es el tiempo medio de recuperación (MTTR)?
+
+ID: ev-15
+Similitud: 0.59
+Evaluación: ¿Cuál es la disponibilidad de tres réplicas independientes al 99.5% en paralelo?
+Banco: ¿Cuál es la disponibilidad de dos zonas de disponibilidad al 99.9% y 99.5% en paralelo?
+
+ID: cmp-09
+Similitud: 0.56
+Evaluación: Calcula la disponibilidad de tres componentes en serie al 99.99%, 99.95% y 99.9%
+Banco: Calcula la disponibilidad de seis etapas en serie, todas al 99.9%
+
+ID: ev-16
+Similitud: 0.56
+Evaluación: Un balanceador al 99.99% está delante de dos servidores al 99.9% en paralelo, y después hay una base de datos al 99.95%. Calcula la disponibilidad total
+Banco: Calcula la disponibilidad de tres servidores al 99% en paralelo y una base de datos al 99.9% en serie
+
+ID: ev-16
+Similitud: 0.56
+Evaluación: Un balanceador al 99.99% está delante de dos servidores al 99.9% en paralelo, y después hay una base de datos al 99.95%. Calcula la disponibilidad total
+Banco: Calcula la disponibilidad de una pasarela al 99.95% seguida de dos servicios al 99.5% en paralelo y una base de datos al 99.9%
+
+La ausencia de coincidencias literales no garantiza la ausencia de reformulaciones. Se requiere revisión semántica manual.

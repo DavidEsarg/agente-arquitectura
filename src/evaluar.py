@@ -1,11 +1,4 @@
-"""Evaluación del agente con las preguntas de data/evaluacion.json (o comparacion.json).
 
-Uso:
-  python3 src/evaluar.py                               # evaluación completa, con ejemplos
-  python3 src/evaluar.py data/comparacion.json         # las 10 de comparación, con ejemplos
-  python3 src/evaluar.py data/comparacion.json --sin-ejemplos
-Mide: clasificación, recuperación (Top-K), herramienta, rechazo, citas y latencia.
-"""
 import json
 import re
 import statistics

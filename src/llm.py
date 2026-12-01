@@ -1,5 +1,7 @@
 
 import os
+import time
+import threading
 
 from dotenv import load_dotenv
 from google import genai
@@ -13,9 +15,38 @@ _cliente = genai.Client(
 )
 _CONFIG = types.GenerateContentConfig(temperature=0.2)
 
+# Control de frecuencia de solicitudes a Gemini.
+INTERVALO_MINIMO = 5.0
+_ultima_solicitud = None
+_bloqueo = threading.Lock()
+
+
+def esperar_cuota():
+    global _ultima_solicitud
+
+    with _bloqueo:
+        if _ultima_solicitud is not None:
+            transcurrido = (
+                time.monotonic() - _ultima_solicitud
+            )
+
+            espera = INTERVALO_MINIMO - transcurrido
+
+            if espera > 0:
+                time.sleep(espera)
+
+        _ultima_solicitud = time.monotonic()
+
 
 def _llamar(modelo, prompt):
-    r = _cliente.models.generate_content(model=modelo, contents=prompt, config=_CONFIG)
+    esperar_cuota()
+
+    r = _cliente.models.generate_content(
+        model=modelo,
+        contents=prompt,
+        config=_CONFIG
+    )
+
     return r.text or ""
 
 

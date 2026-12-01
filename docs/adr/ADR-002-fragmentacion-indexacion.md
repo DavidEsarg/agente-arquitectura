@@ -18,7 +18,7 @@ El corpus actual tiene cinco fuentes y **1.143 fragmentos** (986 antes de agrega
 | F04 | Fundamentals of Software Architecture | en | Caps. 1 a 19 |
 | F07 | Software Architecture: The Hard Parts | en | Cap. 1 (vista previa) |
 
-[CONFIRMAR: F05 (Azure) y F06 (Nygard, ADR) figuran en `corpus_config.json` pero no están en el índice actual. Indica si se incluirán o se retiran de la configuración y de `FUENTES.md`.]
+F05 (Azure) y F06 (Nygard, Documenting Architecture Decisions) figuraban en corpus_config.json, pero no tienen PDF en corpus/solo_local/ y no están en el índice. Se retiran del corpus y no intervienen en las mediciones.
 
 Restricciones:
 
@@ -30,7 +30,7 @@ Restricciones:
 
 | Decisión | Alternativas | Estado |
 |---|---|---|
-| Tamaño del fragmento | Más pequeño (unos 500 caracteres) o más grande (unos 2.000) | No se compararon variantes. [COMPLETAR: razón de elegir 1.200] |
+| Tamaño del fragmento | Más pequeño (unos 500 caracteres) o más grande (unos 2.000) | No se compararon variantes. Valor inicial razonable (de uno a dos párrafos). No se compararon otros tamaños. |
 | Modelo de embeddings | `multilingual-e5-base` (más preciso, más pesado) o embeddings de una API (cuota y dependencia externa) | No evaluadas |
 | Recuperación | Híbrida: filtro léxico más orden vectorial | No implementada; es la mejora identificada (ver consecuencias) |
 | Consulta | Buscar solo con la pregunta original | Se descartó por el idioma del corpus |

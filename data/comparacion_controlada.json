@@ -1,0 +1,1204 @@
+{
+  "modelo": "gemini-3.5-flash-lite",
+  "top_k": 4,
+  "con_ejemplos": [
+    {
+      "id": "cmp-01",
+      "tipo": "conceptual",
+      "pregunta": "¿Qué es una falla en cascada?",
+      "respuesta": "Ocurre cuando un fallo o grieta en una capa o sistema se propaga y desencadena otro fallo en una capa superior o llamante [F03, p. 51, p. 49]. Esto suele suceder debido a puntos de integración insuficientemente protegidos, reacciones en cadena o al manejo deficiente de problemas en los componentes que realizan llamadas [F03, p. 51, p. 49].\n\nFuentes: [F03, p. 51], [F03, p. 49]",
+      "latencia_s": 1.56,
+      "regla": "R5_conceptual",
+      "clasificacion_ok": true,
+      "recupero_ok": true,
+      "recupero_cerca": true,
+      "rechazo_indebido": false,
+      "termina_en_fuentes": true,
+      "cita_ok": true
+    },
+    {
+      "id": "cmp-02",
+      "tipo": "conceptual",
+      "pregunta": "¿Qué es el objetivo de tiempo de recuperación (RTO)?",
+      "respuesta": "El objetivo de tiempo de recuperación (RTO) es la máxima demora aceptable entre la interrupción del servicio y su restablecimiento [F01, p. 14]. Este valor determina el período de tiempo que se considera aceptable cuando el servicio no se encuentra disponible [F01, p. 14]. Además, a diferencia del MTTR que es un valor medio, el RTO funciona como un valor objetivo o máximo permitido para un único evento que afecta a la disponibilidad [F01, p. 14].\n\nFuentes: [F01, p. 14]",
+      "latencia_s": 5.21,
+      "regla": "R5_conceptual",
+      "clasificacion_ok": true,
+      "recupero_ok": true,
+      "recupero_cerca": true,
+      "rechazo_indebido": false,
+      "termina_en_fuentes": true,
+      "cita_ok": true
+    },
+    {
+      "id": "cmp-03",
+      "tipo": "conceptual",
+      "pregunta": "¿En qué consiste el patrón Steady State (estado estable)?",
+      "respuesta": "El patrón Steady State ayuda a evitar la acumulación de residuos que causa respuestas lentas mediante un mecanismo simple de invalidación de caché, como un vaciado periódico [F03, p. 105]. También promueve una mejor disciplina operativa al limitar la necesidad de que los administradores de sistemas inicien sesión en los servidores de producción [F03, p. 105]. Además, busca eliminar la necesidad de intervención humana recurrente y requiere que la aplicación purgue sus propios datos mediante la lógica de la aplicación para mantener la integridad lógica [F03, p. 105].\n\nFuentes: [F03, p. 105]",
+      "latencia_s": 5.05,
+      "regla": "R5_conceptual",
+      "clasificacion_ok": true,
+      "recupero_ok": false,
+      "recupero_cerca": false,
+      "rechazo_indebido": false,
+      "termina_en_fuentes": true,
+      "cita_ok": false
+    },
+    {
+      "id": "cmp-04",
+      "tipo": "conceptual",
+      "pregunta": "¿Qué secciones tiene un registro de decisión de arquitectura (ADR)?",
+      "respuesta": "La estructura básica de un registro de decisión de arquitectura (ADR) consta de cinco secciones principales que son Título, Estado, Contexto, Decisión y Consecuencias [F04, p. 285]. Además de estas secciones fundamentales, usualmente se añaden otras dos como parte de dicha estructura: Cumplimiento y Notas [F04, p. 285]. Esta estructura básica puede ampliarse para incluir cualquier otra sección que se considere necesaria, siempre y cuando la plantilla se mantenga consistente y concisa [F04, p. 285].\n\nFuentes: [F04, p. 285]",
+      "latencia_s": 4.94,
+      "regla": "R6_por_defecto",
+      "clasificacion_ok": true,
+      "recupero_ok": true,
+      "recupero_cerca": true,
+      "rechazo_indebido": false,
+      "termina_en_fuentes": true,
+      "cita_ok": true
+    },
+    {
+      "id": "cmp-05",
+      "tipo": "seleccion",
+      "pregunta": "¿Cuándo conviene la arquitectura basada en servicios (service-based)?",
+      "respuesta": "La arquitectura basada en servicios conviene para muchas aplicaciones orientadas a negocios, principalmente debido a su flexibilidad arquitectónica [F04, p. 163]. Es una opción muy popular porque, aunque es una arquitectura distribuida, no tiene el mismo nivel de complejidad y costo que los microservicios o la arquitectura orientada a eventos [F04, p. 163]. Además, sus servicios de dominio son de grano grueso, lo que permite una mejor integridad y consistencia de los datos [F04, p. 169].\n\nFuentes: [F04, p. 163], [F04, p. 169]",
+      "latencia_s": 5.44,
+      "regla": "R4_seleccion",
+      "clasificacion_ok": true,
+      "recupero_ok": false,
+      "recupero_cerca": false,
+      "rechazo_indebido": false,
+      "termina_en_fuentes": true,
+      "cita_ok": false
+    },
+    {
+      "id": "cmp-06",
+      "tipo": "seleccion",
+      "pregunta": "¿Cuándo no conviene reintentar una llamada a un servicio?",
+      "respuesta": "No conviene reintentar llamadas a servicios cuando estas no son idempotentes, ya que esto puede provocar efectos secundarios inesperados como resultados duplicados [F01, p. 102]. Asimismo, los reintentos tampoco convienen cuando los errores son causados por una sobrecarga de recursos, debido a que en estas situaciones pueden empeorar las cosas [F01, p. 102].\n\nFuentes: [F01, p. 102]",
+      "latencia_s": 4.88,
+      "regla": "R4_seleccion",
+      "clasificacion_ok": true,
+      "recupero_ok": true,
+      "recupero_cerca": true,
+      "rechazo_indebido": false,
+      "termina_en_fuentes": true,
+      "cita_ok": true
+    },
+    {
+      "id": "cmp-07",
+      "tipo": "compromisos",
+      "pregunta": "¿Qué diferencia hay entre la disponibilidad basada en tiempo y la basada en solicitudes?",
+      "respuesta": "La disponibilidad basada en tiempo calcula la disponibilidad dividiendo el tiempo de actividad (*uptime*) entre la suma del tiempo de actividad y el de inactividad (*downtime*) [F02, p. 27]. En cambio, la disponibilidad basada en solicitudes (*yield-based*) se calcula mediante una ventana deslizante dividiendo las solicitudes exitosas entre el total de solicitudes [F02, p. 27]. Mientras que la métrica basada en tiempo mide fracciones de tiempo de uso, la basada en solicitudes cuantifica la disponibilidad según la tasa de éxito de las peticiones [F02, p. 27, p. 38].\n\nFuentes: [F02, p. 27], [F02, p. 38]",
+      "latencia_s": 5.42,
+      "regla": "R3_compromisos",
+      "clasificacion_ok": true,
+      "recupero_ok": true,
+      "recupero_cerca": true,
+      "rechazo_indebido": false,
+      "termina_en_fuentes": true,
+      "cita_ok": true
+    },
+    {
+      "id": "cmp-08",
+      "tipo": "compromisos",
+      "pregunta": "¿Qué diferencia hay entre el contexto delimitado de los microservicios y una arquitectura monolítica tradicional?",
+      "respuesta": "En una arquitectura monolítica tradicional es común que los desarrolladores compartan clases y conceptos comunes entre partes dispares de la aplicación [F04, p. 247, 245]. En cambio, la filosofía de los microservicios se basa en el contexto delimitado (*bounded context*), donde cada servicio modela un dominio o flujo de trabajo específico e incluye todo lo necesario para operar [F04, p. 247]. Por ello, los arquitectos de microservicios prefieren la duplicación antes que el acoplamiento [F04, p. 247].\n\nFuentes: [F04, p. 247], [F04, p. 245]",
+      "latencia_s": 5.17,
+      "regla": "R3_compromisos",
+      "clasificacion_ok": true,
+      "recupero_ok": true,
+      "recupero_cerca": true,
+      "rechazo_indebido": false,
+      "termina_en_fuentes": true,
+      "cita_ok": true
+    },
+    {
+      "id": "cmp-09",
+      "tipo": "calculo",
+      "pregunta": "Calcula la disponibilidad de tres componentes en serie al 99.99%, 99.95% y 99.9%",
+      "respuesta": "Disponibilidad total: 99.84006 % (unas 14.01 horas de caída al año, 840.62 min).\nFórmulas: en serie A = A1 × A2 × … × An; en paralelo A = 1 − (1−A1) × (1−A2) × … × (1−An).\nFuentes: [F01, p. 11-12]",
+      "latencia_s": 4.53,
+      "regla": "R1_calculo",
+      "clasificacion_ok": true,
+      "herramienta_ok": true,
+      "termina_en_fuentes": true,
+      "cita_ok": true
+    },
+    {
+      "id": "cmp-10",
+      "tipo": "calculo",
+      "pregunta": "Calcula cuántas horas de caída al año tiene un sistema con dos nodos redundantes al 99.9% cada uno, en paralelo",
+      "respuesta": "Disponibilidad total: 99.9999 % (unas 0.01 horas de caída al año, 0.53 min).\nFórmulas: en serie A = A1 × A2 × … × An; en paralelo A = 1 − (1−A1) × (1−A2) × … × (1−An).\nFuentes: [F01, p. 11-12]",
+      "latencia_s": 5.12,
+      "regla": "R1_calculo",
+      "clasificacion_ok": true,
+      "herramienta_ok": true,
+      "termina_en_fuentes": true,
+      "cita_ok": true
+    }
+  ],
+  "sin_ejemplos": [
+    {
+      "id": "cmp-01",
+      "tipo": "conceptual",
+      "pregunta": "¿Qué es una falla en cascada?",
+      "respuesta": "Una falla en cascada ocurre cuando un fallo o grieta en un sistema, capa o componente se propaga y activa problemas en una capa llamada o superior [F03, p. 51, 49]. Esto suele suceder debido a puntos de integración insuficientemente paranoides, reacciones en cadena en capas inferiores o un manejo deficiente por parte del llamador [F03, p. 51, 49]. Frecuentemente resulta del agotamiento de recursos compartidos, como los grupos de conexiones, cuando las llamadas no retornan y bloquean los hilos [F03, p. 51].\n\nFuentes: [F03, p. 51], [F03, p. 49]",
+      "latencia_s": 4.7,
+      "regla": "R5_conceptual",
+      "clasificacion_ok": true,
+      "recupero_ok": true,
+      "recupero_cerca": true,
+      "rechazo_indebido": false,
+      "termina_en_fuentes": true,
+      "cita_ok": true
+    },
+    {
+      "id": "cmp-02",
+      "tipo": "conceptual",
+      "pregunta": "¿Qué es el objetivo de tiempo de recuperación (RTO)?",
+      "respuesta": "El objetivo de tiempo de recuperación (RTO) es la máxima demora aceptable entre la interrupción de un servicio y su restablecimiento [F01, p. 14]. Este valor define el período de tiempo que se considera aceptable cuando el servicio no se encuentra disponible [F01, p. 14]. Además, el RTO funciona como un valor objetivo o máximo permitido para un solo evento que afecta la disponibilidad de la carga de trabajo [F01, p. 14].\n\nFuentes: [F01, p. 14]",
+      "latencia_s": 4.99,
+      "regla": "R5_conceptual",
+      "clasificacion_ok": true,
+      "recupero_ok": true,
+      "recupero_cerca": true,
+      "rechazo_indebido": false,
+      "termina_en_fuentes": true,
+      "cita_ok": true
+    },
+    {
+      "id": "cmp-03",
+      "tipo": "conceptual",
+      "pregunta": "¿En qué consiste el patrón Steady State (estado estable)?",
+      "respuesta": "El patrón Steady State ayuda a evitar respuestas lentas y pérdidas de memoria causadas por una acumulación excesiva mediante el uso de un vaciado periódico de caché [F03, p. 105]. Además, busca eliminar la necesidad de intervenciones humanas recurrentes, como limpiezas manuales o reinicios nocturnos, fomentando una mejor disciplina operativa [F03, p. 105].\n\nFuentes: [F03, p. 105]",
+      "latencia_s": 5.24,
+      "regla": "R5_conceptual",
+      "clasificacion_ok": true,
+      "recupero_ok": false,
+      "recupero_cerca": false,
+      "rechazo_indebido": false,
+      "termina_en_fuentes": true,
+      "cita_ok": false
+    },
+    {
+      "id": "cmp-04",
+      "tipo": "conceptual",
+      "pregunta": "¿Qué secciones tiene un registro de decisión de arquitectura (ADR)?",
+      "respuesta": "Un registro de decisión de arquitectura (ADR) consta de cinco secciones principales que son Título, Estado, Contexto, Decisión y Consecuencias [F04, p. 285]. Como parte de la estructura básica, habitualmente se añaden dos secciones adicionales llamadas Cumplimiento y Notas [F04, p. 285]. Esta estructura básica puede extenderse para incluir cualquier otra sección necesaria, siempre que la plantilla se mantenga consistente y concisa [F04, p. 285].\n\nFuentes: [F04, p. 285]",
+      "latencia_s": 5.11,
+      "regla": "R6_por_defecto",
+      "clasificacion_ok": true,
+      "recupero_ok": true,
+      "recupero_cerca": true,
+      "rechazo_indebido": false,
+      "termina_en_fuentes": true,
+      "cita_ok": true
+    },
+    {
+      "id": "cmp-05",
+      "tipo": "seleccion",
+      "pregunta": "¿Cuándo conviene la arquitectura basada en servicios (service-based)?",
+      "respuesta": "La arquitectura basada en servicios (service-based) es una opción muy popular para muchas aplicaciones relacionadas con el negocio [F04, p. 163]. Esto se debe principalmente a su flexibilidad arquitectónica, ya que es considerada uno de los estilos de arquitectura más pragmáticos [F04, p. 163]. Además, aunque es una arquitectura distribuida, no tiene el mismo nivel de complejidad y costo que otras alternativas como los microservicios o la arquitectura orientada a eventos [F04, p. 163].\n\nFuentes: [F04, p. 163]",
+      "latencia_s": 4.53,
+      "regla": "R4_seleccion",
+      "clasificacion_ok": true,
+      "recupero_ok": false,
+      "recupero_cerca": false,
+      "rechazo_indebido": false,
+      "termina_en_fuentes": true,
+      "cita_ok": false
+    },
+    {
+      "id": "cmp-06",
+      "tipo": "seleccion",
+      "pregunta": "¿Cuándo no conviene reintentar una llamada a un servicio?",
+      "respuesta": "No conviene reintentar llamadas a servicios cuando estas no son idempotentes, ya que esto puede provocar efectos secundarios inesperados como, por ejemplo, la obtención de resultados duplicados [F01, p. 102]. Asimismo, tampoco es recomendable realizar reintentos cuando los errores son causados por una sobrecarga de recursos, puesto que dicha práctica puede empeorar la situación [F01, p. 102].\n\nFuentes: [F01, p. 102]",
+      "latencia_s": 4.84,
+      "regla": "R4_seleccion",
+      "clasificacion_ok": true,
+      "recupero_ok": true,
+      "recupero_cerca": true,
+      "rechazo_indebido": false,
+      "termina_en_fuentes": true,
+      "cita_ok": true
+    },
+    {
+      "id": "cmp-07",
+      "tipo": "compromisos",
+      "pregunta": "¿Qué diferencia hay entre la disponibilidad basada en tiempo y la basada en solicitudes?",
+      "respuesta": "La disponibilidad basada en tiempo mide la disponibilidad utilizando el tiempo de actividad (*uptime*) frente al tiempo de inactividad (*downtime*) [F02, p. 27]. Por el contrario, la disponibilidad basada en solicitudes o tasa de éxito calcula la proporción de solicitudes exitosas sobre el total en una ventana móvil [F02, p. 27]. En servicios distribuidos globalmente, la métrica basada en tiempo pierde sentido porque el sistema suele estar parcialmente activo, prefiriendo la tasa de éxito [F02, p. 27].\n\nFuentes: [F02, p. 27]",
+      "latencia_s": 4.83,
+      "regla": "R3_compromisos",
+      "clasificacion_ok": true,
+      "recupero_ok": true,
+      "recupero_cerca": true,
+      "rechazo_indebido": false,
+      "termina_en_fuentes": true,
+      "cita_ok": true
+    },
+    {
+      "id": "cmp-08",
+      "tipo": "compromisos",
+      "pregunta": "¿Qué diferencia hay entre el contexto delimitado de los microservicios y una arquitectura monolítica tradicional?",
+      "respuesta": "En los microservicios, el contexto delimitado busca modelar un dominio o flujo de trabajo específico incluyendo todo lo necesario para operar, prefiriendo la duplicación frente al acoplamiento [F04, p. 247]. En contraste, en una arquitectura monolítica tradicional es común que los desarrolladores compartan clases y conceptos comunes, como clases de direcciones, entre partes dispares de la aplicación [F04, p. 247, 245].\n\nFuentes: [F04, p. 247], [F04, p. 245]",
+      "latencia_s": 4.91,
+      "regla": "R3_compromisos",
+      "clasificacion_ok": true,
+      "recupero_ok": true,
+      "recupero_cerca": true,
+      "rechazo_indebido": false,
+      "termina_en_fuentes": true,
+      "cita_ok": true
+    },
+    {
+      "id": "cmp-09",
+      "tipo": "calculo",
+      "pregunta": "Calcula la disponibilidad de tres componentes en serie al 99.99%, 99.95% y 99.9%",
+      "respuesta": "Disponibilidad total: 99.84006 % (unas 14.01 horas de caída al año, 840.62 min).\nFórmulas: en serie A = A1 × A2 × … × An; en paralelo A = 1 − (1−A1) × (1−A2) × … × (1−An).\nFuentes: [F01, p. 11-12]",
+      "latencia_s": 5.42,
+      "regla": "R1_calculo",
+      "clasificacion_ok": true,
+      "herramienta_ok": true,
+      "termina_en_fuentes": true,
+      "cita_ok": true
+    },
+    {
+      "id": "cmp-10",
+      "tipo": "calculo",
+      "pregunta": "Calcula cuántas horas de caída al año tiene un sistema con dos nodos redundantes al 99.9% cada uno, en paralelo",
+      "respuesta": "Disponibilidad total: 99.9999 % (unas 0.01 horas de caída al año, 0.53 min).\nFórmulas: en serie A = A1 × A2 × … × An; en paralelo A = 1 − (1−A1) × (1−A2) × … × (1−An).\nFuentes: [F01, p. 11-12]",
+      "latencia_s": 4.61,
+      "regla": "R1_calculo",
+      "clasificacion_ok": true,
+      "herramienta_ok": true,
+      "termina_en_fuentes": true,
+      "cita_ok": true
+    }
+  ],
+  "trazas": [
+    {
+      "id": "cmp-01",
+      "condicion": "con_ejemplos",
+      "traza": {
+        "fecha": "2026-12-01T18:54:28+00:00",
+        "usuario": null,
+        "pregunta": "¿Qué es una falla en cascada?",
+        "clasificacion": {
+          "tipo": "conceptual",
+          "accion": "rag",
+          "regla": "R5_conceptual",
+          "razon": "Pide una definición o explicación"
+        },
+        "consulta_reescrita": "cascading failure software architecture definition",
+        "fragmentos": [
+          {
+            "fuente_id": "F03",
+            "pagina_impresa": 51,
+            "distancia": 0.131
+          },
+          {
+            "fuente_id": "F03",
+            "pagina_impresa": 49,
+            "distancia": 0.137
+          },
+          {
+            "fuente_id": "F03",
+            "pagina_impresa": 66,
+            "distancia": 0.147
+          },
+          {
+            "fuente_id": "F04",
+            "pagina_impresa": 58,
+            "distancia": 0.148
+          }
+        ],
+        "ejemplos_usados": [
+          "ej-conc-001",
+          "ej-conc-002"
+        ],
+        "decision_final": "respuesta_con_fragmentos",
+        "respuesta": "Ocurre cuando un fallo o grieta en una capa o sistema se propaga y desencadena otro fallo en una capa superior o llamante [F03, p. 51, p. 49]. Esto suele suceder debido a puntos de integración insuficientemente protegidos, reacciones en cadena o al manejo deficiente de problemas en los componentes que realizan llamadas [F03, p. 51, p. 49].\n\nFuentes: [F03, p. 51], [F03, p. 49]",
+        "latencia_s": 1.56
+      }
+    },
+    {
+      "id": "cmp-01",
+      "condicion": "sin_ejemplos",
+      "traza": {
+        "fecha": "2026-12-01T18:54:29+00:00",
+        "usuario": null,
+        "pregunta": "¿Qué es una falla en cascada?",
+        "clasificacion": {
+          "tipo": "conceptual",
+          "accion": "rag",
+          "regla": "R5_conceptual",
+          "razon": "Pide una definición o explicación"
+        },
+        "consulta_reescrita": "cascading failure software architecture definition",
+        "fragmentos": [
+          {
+            "fuente_id": "F03",
+            "pagina_impresa": 51,
+            "distancia": 0.131
+          },
+          {
+            "fuente_id": "F03",
+            "pagina_impresa": 49,
+            "distancia": 0.137
+          },
+          {
+            "fuente_id": "F03",
+            "pagina_impresa": 66,
+            "distancia": 0.147
+          },
+          {
+            "fuente_id": "F04",
+            "pagina_impresa": 58,
+            "distancia": 0.148
+          }
+        ],
+        "ejemplos_usados": [],
+        "decision_final": "respuesta_con_fragmentos",
+        "respuesta": "Una falla en cascada ocurre cuando un fallo o grieta en un sistema, capa o componente se propaga y activa problemas en una capa llamada o superior [F03, p. 51, 49]. Esto suele suceder debido a puntos de integración insuficientemente paranoides, reacciones en cadena en capas inferiores o un manejo deficiente por parte del llamador [F03, p. 51, 49]. Frecuentemente resulta del agotamiento de recursos compartidos, como los grupos de conexiones, cuando las llamadas no retornan y bloquean los hilos [F03, p. 51].\n\nFuentes: [F03, p. 51], [F03, p. 49]",
+        "latencia_s": 4.7
+      }
+    },
+    {
+      "id": "cmp-02",
+      "condicion": "sin_ejemplos",
+      "traza": {
+        "fecha": "2026-12-01T18:54:38+00:00",
+        "usuario": null,
+        "pregunta": "¿Qué es el objetivo de tiempo de recuperación (RTO)?",
+        "clasificacion": {
+          "tipo": "conceptual",
+          "accion": "rag",
+          "regla": "R5_conceptual",
+          "razon": "Pide una definición o explicación"
+        },
+        "consulta_reescrita": "Recovery Time Objective RTO definition software architecture disaster recovery",
+        "fragmentos": [
+          {
+            "fuente_id": "F01",
+            "pagina_impresa": 14,
+            "distancia": 0.069
+          },
+          {
+            "fuente_id": "F01",
+            "pagina_impresa": 14,
+            "distancia": 0.082
+          },
+          {
+            "fuente_id": "F04",
+            "pagina_impresa": 58,
+            "distancia": 0.151
+          },
+          {
+            "fuente_id": "F01",
+            "pagina_impresa": 13,
+            "distancia": 0.147
+          }
+        ],
+        "ejemplos_usados": [],
+        "decision_final": "respuesta_con_fragmentos",
+        "respuesta": "El objetivo de tiempo de recuperación (RTO) es la máxima demora aceptable entre la interrupción de un servicio y su restablecimiento [F01, p. 14]. Este valor define el período de tiempo que se considera aceptable cuando el servicio no se encuentra disponible [F01, p. 14]. Además, el RTO funciona como un valor objetivo o máximo permitido para un solo evento que afecta la disponibilidad de la carga de trabajo [F01, p. 14].\n\nFuentes: [F01, p. 14]",
+        "latencia_s": 4.99
+      }
+    },
+    {
+      "id": "cmp-02",
+      "condicion": "con_ejemplos",
+      "traza": {
+        "fecha": "2026-12-01T18:54:43+00:00",
+        "usuario": null,
+        "pregunta": "¿Qué es el objetivo de tiempo de recuperación (RTO)?",
+        "clasificacion": {
+          "tipo": "conceptual",
+          "accion": "rag",
+          "regla": "R5_conceptual",
+          "razon": "Pide una definición o explicación"
+        },
+        "consulta_reescrita": "Recovery Time Objective RTO definition software architecture disaster recovery",
+        "fragmentos": [
+          {
+            "fuente_id": "F01",
+            "pagina_impresa": 14,
+            "distancia": 0.069
+          },
+          {
+            "fuente_id": "F01",
+            "pagina_impresa": 14,
+            "distancia": 0.082
+          },
+          {
+            "fuente_id": "F04",
+            "pagina_impresa": 58,
+            "distancia": 0.151
+          },
+          {
+            "fuente_id": "F01",
+            "pagina_impresa": 13,
+            "distancia": 0.147
+          }
+        ],
+        "ejemplos_usados": [
+          "ej-conc-052",
+          "ej-conc-053"
+        ],
+        "decision_final": "respuesta_con_fragmentos",
+        "respuesta": "El objetivo de tiempo de recuperación (RTO) es la máxima demora aceptable entre la interrupción del servicio y su restablecimiento [F01, p. 14]. Este valor determina el período de tiempo que se considera aceptable cuando el servicio no se encuentra disponible [F01, p. 14]. Además, a diferencia del MTTR que es un valor medio, el RTO funciona como un valor objetivo o máximo permitido para un único evento que afecta a la disponibilidad [F01, p. 14].\n\nFuentes: [F01, p. 14]",
+        "latencia_s": 5.21
+      }
+    },
+    {
+      "id": "cmp-03",
+      "condicion": "con_ejemplos",
+      "traza": {
+        "fecha": "2026-12-01T18:54:54+00:00",
+        "usuario": null,
+        "pregunta": "¿En qué consiste el patrón Steady State (estado estable)?",
+        "clasificacion": {
+          "tipo": "conceptual",
+          "accion": "rag",
+          "regla": "R5_conceptual",
+          "razon": "Pide una definición o explicación"
+        },
+        "consulta_reescrita": "Steady State architecture pattern definition",
+        "fragmentos": [
+          {
+            "fuente_id": "F03",
+            "pagina_impresa": 105,
+            "distancia": 0.144
+          },
+          {
+            "fuente_id": "F04",
+            "pagina_impresa": 117,
+            "distancia": 0.134
+          },
+          {
+            "fuente_id": "F07",
+            "pagina_impresa": 3,
+            "distancia": 0.148
+          },
+          {
+            "fuente_id": "F04",
+            "pagina_impresa": 146,
+            "distancia": 0.148
+          }
+        ],
+        "ejemplos_usados": [
+          "ej-conc-031",
+          "ej-conc-034"
+        ],
+        "decision_final": "respuesta_con_fragmentos",
+        "respuesta": "El patrón Steady State ayuda a evitar la acumulación de residuos que causa respuestas lentas mediante un mecanismo simple de invalidación de caché, como un vaciado periódico [F03, p. 105]. También promueve una mejor disciplina operativa al limitar la necesidad de que los administradores de sistemas inicien sesión en los servidores de producción [F03, p. 105]. Además, busca eliminar la necesidad de intervención humana recurrente y requiere que la aplicación purgue sus propios datos mediante la lógica de la aplicación para mantener la integridad lógica [F03, p. 105].\n\nFuentes: [F03, p. 105]",
+        "latencia_s": 5.05
+      }
+    },
+    {
+      "id": "cmp-03",
+      "condicion": "sin_ejemplos",
+      "traza": {
+        "fecha": "2026-12-01T18:54:59+00:00",
+        "usuario": null,
+        "pregunta": "¿En qué consiste el patrón Steady State (estado estable)?",
+        "clasificacion": {
+          "tipo": "conceptual",
+          "accion": "rag",
+          "regla": "R5_conceptual",
+          "razon": "Pide una definición o explicación"
+        },
+        "consulta_reescrita": "Steady State architecture pattern definition",
+        "fragmentos": [
+          {
+            "fuente_id": "F03",
+            "pagina_impresa": 105,
+            "distancia": 0.144
+          },
+          {
+            "fuente_id": "F04",
+            "pagina_impresa": 117,
+            "distancia": 0.134
+          },
+          {
+            "fuente_id": "F07",
+            "pagina_impresa": 3,
+            "distancia": 0.148
+          },
+          {
+            "fuente_id": "F04",
+            "pagina_impresa": 146,
+            "distancia": 0.148
+          }
+        ],
+        "ejemplos_usados": [],
+        "decision_final": "respuesta_con_fragmentos",
+        "respuesta": "El patrón Steady State ayuda a evitar respuestas lentas y pérdidas de memoria causadas por una acumulación excesiva mediante el uso de un vaciado periódico de caché [F03, p. 105]. Además, busca eliminar la necesidad de intervenciones humanas recurrentes, como limpiezas manuales o reinicios nocturnos, fomentando una mejor disciplina operativa [F03, p. 105].\n\nFuentes: [F03, p. 105]",
+        "latencia_s": 5.24
+      }
+    },
+    {
+      "id": "cmp-04",
+      "condicion": "sin_ejemplos",
+      "traza": {
+        "fecha": "2026-12-01T18:55:09+00:00",
+        "usuario": null,
+        "pregunta": "¿Qué secciones tiene un registro de decisión de arquitectura (ADR)?",
+        "clasificacion": {
+          "tipo": "conceptual",
+          "accion": "rag",
+          "regla": "R6_por_defecto",
+          "razon": "Ninguna regla coincidió; se busca en el corpus"
+        },
+        "consulta_reescrita": "Architectural Decision Record ADR template sections structure",
+        "fragmentos": [
+          {
+            "fuente_id": "F04",
+            "pagina_impresa": 285,
+            "distancia": 0.092
+          },
+          {
+            "fuente_id": "F07",
+            "pagina_impresa": 5,
+            "distancia": 0.094
+          },
+          {
+            "fuente_id": "F04",
+            "pagina_impresa": 293,
+            "distancia": 0.103
+          },
+          {
+            "fuente_id": "F04",
+            "pagina_impresa": 285,
+            "distancia": 0.106
+          }
+        ],
+        "ejemplos_usados": [],
+        "decision_final": "respuesta_con_fragmentos",
+        "respuesta": "Un registro de decisión de arquitectura (ADR) consta de cinco secciones principales que son Título, Estado, Contexto, Decisión y Consecuencias [F04, p. 285]. Como parte de la estructura básica, habitualmente se añaden dos secciones adicionales llamadas Cumplimiento y Notas [F04, p. 285]. Esta estructura básica puede extenderse para incluir cualquier otra sección necesaria, siempre que la plantilla se mantenga consistente y concisa [F04, p. 285].\n\nFuentes: [F04, p. 285]",
+        "latencia_s": 5.11
+      }
+    },
+    {
+      "id": "cmp-04",
+      "condicion": "con_ejemplos",
+      "traza": {
+        "fecha": "2026-12-01T18:55:14+00:00",
+        "usuario": null,
+        "pregunta": "¿Qué secciones tiene un registro de decisión de arquitectura (ADR)?",
+        "clasificacion": {
+          "tipo": "conceptual",
+          "accion": "rag",
+          "regla": "R6_por_defecto",
+          "razon": "Ninguna regla coincidió; se busca en el corpus"
+        },
+        "consulta_reescrita": "Architectural Decision Record ADR template sections structure",
+        "fragmentos": [
+          {
+            "fuente_id": "F04",
+            "pagina_impresa": 285,
+            "distancia": 0.092
+          },
+          {
+            "fuente_id": "F07",
+            "pagina_impresa": 5,
+            "distancia": 0.094
+          },
+          {
+            "fuente_id": "F04",
+            "pagina_impresa": 293,
+            "distancia": 0.103
+          },
+          {
+            "fuente_id": "F04",
+            "pagina_impresa": 285,
+            "distancia": 0.106
+          }
+        ],
+        "ejemplos_usados": [
+          "ej-conc-047",
+          "ej-conc-055"
+        ],
+        "decision_final": "respuesta_con_fragmentos",
+        "respuesta": "La estructura básica de un registro de decisión de arquitectura (ADR) consta de cinco secciones principales que son Título, Estado, Contexto, Decisión y Consecuencias [F04, p. 285]. Además de estas secciones fundamentales, usualmente se añaden otras dos como parte de dicha estructura: Cumplimiento y Notas [F04, p. 285]. Esta estructura básica puede ampliarse para incluir cualquier otra sección que se considere necesaria, siempre y cuando la plantilla se mantenga consistente y concisa [F04, p. 285].\n\nFuentes: [F04, p. 285]",
+        "latencia_s": 4.94
+      }
+    },
+    {
+      "id": "cmp-05",
+      "condicion": "con_ejemplos",
+      "traza": {
+        "fecha": "2026-12-01T18:55:24+00:00",
+        "usuario": null,
+        "pregunta": "¿Cuándo conviene la arquitectura basada en servicios (service-based)?",
+        "clasificacion": {
+          "tipo": "seleccion",
+          "accion": "rag",
+          "regla": "R4_seleccion",
+          "razon": "Pregunta cuándo o cuál estilo o patrón usar"
+        },
+        "consulta_reescrita": "when to use service-based architecture vs microservices monolith",
+        "fragmentos": [
+          {
+            "fuente_id": "F04",
+            "pagina_impresa": 163,
+            "distancia": 0.084
+          },
+          {
+            "fuente_id": "F04",
+            "pagina_impresa": 169,
+            "distancia": 0.103
+          },
+          {
+            "fuente_id": "F04",
+            "pagina_impresa": 265,
+            "distancia": 0.106
+          },
+          {
+            "fuente_id": "F04",
+            "pagina_impresa": 127,
+            "distancia": 0.111
+          }
+        ],
+        "ejemplos_usados": [
+          "ej-sel-027",
+          "ej-sel-005"
+        ],
+        "decision_final": "respuesta_con_fragmentos",
+        "respuesta": "La arquitectura basada en servicios conviene para muchas aplicaciones orientadas a negocios, principalmente debido a su flexibilidad arquitectónica [F04, p. 163]. Es una opción muy popular porque, aunque es una arquitectura distribuida, no tiene el mismo nivel de complejidad y costo que los microservicios o la arquitectura orientada a eventos [F04, p. 163]. Además, sus servicios de dominio son de grano grueso, lo que permite una mejor integridad y consistencia de los datos [F04, p. 169].\n\nFuentes: [F04, p. 163], [F04, p. 169]",
+        "latencia_s": 5.44
+      }
+    },
+    {
+      "id": "cmp-05",
+      "condicion": "sin_ejemplos",
+      "traza": {
+        "fecha": "2026-12-01T18:55:29+00:00",
+        "usuario": null,
+        "pregunta": "¿Cuándo conviene la arquitectura basada en servicios (service-based)?",
+        "clasificacion": {
+          "tipo": "seleccion",
+          "accion": "rag",
+          "regla": "R4_seleccion",
+          "razon": "Pregunta cuándo o cuál estilo o patrón usar"
+        },
+        "consulta_reescrita": "when to use service-based architecture vs microservices monolith",
+        "fragmentos": [
+          {
+            "fuente_id": "F04",
+            "pagina_impresa": 163,
+            "distancia": 0.084
+          },
+          {
+            "fuente_id": "F04",
+            "pagina_impresa": 169,
+            "distancia": 0.103
+          },
+          {
+            "fuente_id": "F04",
+            "pagina_impresa": 265,
+            "distancia": 0.106
+          },
+          {
+            "fuente_id": "F04",
+            "pagina_impresa": 127,
+            "distancia": 0.111
+          }
+        ],
+        "ejemplos_usados": [],
+        "decision_final": "respuesta_con_fragmentos",
+        "respuesta": "La arquitectura basada en servicios (service-based) es una opción muy popular para muchas aplicaciones relacionadas con el negocio [F04, p. 163]. Esto se debe principalmente a su flexibilidad arquitectónica, ya que es considerada uno de los estilos de arquitectura más pragmáticos [F04, p. 163]. Además, aunque es una arquitectura distribuida, no tiene el mismo nivel de complejidad y costo que otras alternativas como los microservicios o la arquitectura orientada a eventos [F04, p. 163].\n\nFuentes: [F04, p. 163]",
+        "latencia_s": 4.53
+      }
+    },
+    {
+      "id": "cmp-06",
+      "condicion": "sin_ejemplos",
+      "traza": {
+        "fecha": "2026-12-01T18:55:39+00:00",
+        "usuario": null,
+        "pregunta": "¿Cuándo no conviene reintentar una llamada a un servicio?",
+        "clasificacion": {
+          "tipo": "seleccion",
+          "accion": "rag",
+          "regla": "R4_seleccion",
+          "razon": "Pregunta cuándo o cuál estilo o patrón usar"
+        },
+        "consulta_reescrita": "when to avoid retry pattern software architecture anti-patterns",
+        "fragmentos": [
+          {
+            "fuente_id": "F04",
+            "pagina_impresa": 282,
+            "distancia": 0.099
+          },
+          {
+            "fuente_id": "F04",
+            "pagina_impresa": 281,
+            "distancia": 0.103
+          },
+          {
+            "fuente_id": "F01",
+            "pagina_impresa": 102,
+            "distancia": 0.129
+          },
+          {
+            "fuente_id": "F04",
+            "pagina_impresa": 283,
+            "distancia": 0.114
+          }
+        ],
+        "ejemplos_usados": [],
+        "decision_final": "respuesta_con_fragmentos",
+        "respuesta": "No conviene reintentar llamadas a servicios cuando estas no son idempotentes, ya que esto puede provocar efectos secundarios inesperados como, por ejemplo, la obtención de resultados duplicados [F01, p. 102]. Asimismo, tampoco es recomendable realizar reintentos cuando los errores son causados por una sobrecarga de recursos, puesto que dicha práctica puede empeorar la situación [F01, p. 102].\n\nFuentes: [F01, p. 102]",
+        "latencia_s": 4.84
+      }
+    },
+    {
+      "id": "cmp-06",
+      "condicion": "con_ejemplos",
+      "traza": {
+        "fecha": "2026-12-01T18:55:44+00:00",
+        "usuario": null,
+        "pregunta": "¿Cuándo no conviene reintentar una llamada a un servicio?",
+        "clasificacion": {
+          "tipo": "seleccion",
+          "accion": "rag",
+          "regla": "R4_seleccion",
+          "razon": "Pregunta cuándo o cuál estilo o patrón usar"
+        },
+        "consulta_reescrita": "when to avoid retry pattern software architecture anti-patterns",
+        "fragmentos": [
+          {
+            "fuente_id": "F04",
+            "pagina_impresa": 282,
+            "distancia": 0.099
+          },
+          {
+            "fuente_id": "F04",
+            "pagina_impresa": 281,
+            "distancia": 0.103
+          },
+          {
+            "fuente_id": "F01",
+            "pagina_impresa": 102,
+            "distancia": 0.129
+          },
+          {
+            "fuente_id": "F04",
+            "pagina_impresa": 283,
+            "distancia": 0.114
+          }
+        ],
+        "ejemplos_usados": [
+          "ej-sel-027",
+          "ej-sel-005"
+        ],
+        "decision_final": "respuesta_con_fragmentos",
+        "respuesta": "No conviene reintentar llamadas a servicios cuando estas no son idempotentes, ya que esto puede provocar efectos secundarios inesperados como resultados duplicados [F01, p. 102]. Asimismo, los reintentos tampoco convienen cuando los errores son causados por una sobrecarga de recursos, debido a que en estas situaciones pueden empeorar las cosas [F01, p. 102].\n\nFuentes: [F01, p. 102]",
+        "latencia_s": 4.88
+      }
+    },
+    {
+      "id": "cmp-07",
+      "condicion": "con_ejemplos",
+      "traza": {
+        "fecha": "2026-12-01T18:55:53+00:00",
+        "usuario": null,
+        "pregunta": "¿Qué diferencia hay entre la disponibilidad basada en tiempo y la basada en solicitudes?",
+        "clasificacion": {
+          "tipo": "compromisos",
+          "accion": "rag",
+          "regla": "R3_compromisos",
+          "razon": "Pide comparar o evaluar ventajas y desventajas"
+        },
+        "consulta_reescrita": "time-based availability vs request-based availability software architecture metrics",
+        "fragmentos": [
+          {
+            "fuente_id": "F02",
+            "pagina_impresa": 27,
+            "distancia": 0.108
+          },
+          {
+            "fuente_id": "F02",
+            "pagina_impresa": 27,
+            "distancia": 0.102
+          },
+          {
+            "fuente_id": "F04",
+            "pagina_impresa": 97,
+            "distancia": 0.121
+          },
+          {
+            "fuente_id": "F02",
+            "pagina_impresa": 38,
+            "distancia": 0.122
+          }
+        ],
+        "ejemplos_usados": [
+          "ej-comp-018",
+          "ej-comp-016"
+        ],
+        "decision_final": "respuesta_con_fragmentos",
+        "respuesta": "La disponibilidad basada en tiempo calcula la disponibilidad dividiendo el tiempo de actividad (*uptime*) entre la suma del tiempo de actividad y el de inactividad (*downtime*) [F02, p. 27]. En cambio, la disponibilidad basada en solicitudes (*yield-based*) se calcula mediante una ventana deslizante dividiendo las solicitudes exitosas entre el total de solicitudes [F02, p. 27]. Mientras que la métrica basada en tiempo mide fracciones de tiempo de uso, la basada en solicitudes cuantifica la disponibilidad según la tasa de éxito de las peticiones [F02, p. 27, p. 38].\n\nFuentes: [F02, p. 27], [F02, p. 38]",
+        "latencia_s": 5.42
+      }
+    },
+    {
+      "id": "cmp-07",
+      "condicion": "sin_ejemplos",
+      "traza": {
+        "fecha": "2026-12-01T18:55:59+00:00",
+        "usuario": null,
+        "pregunta": "¿Qué diferencia hay entre la disponibilidad basada en tiempo y la basada en solicitudes?",
+        "clasificacion": {
+          "tipo": "compromisos",
+          "accion": "rag",
+          "regla": "R3_compromisos",
+          "razon": "Pide comparar o evaluar ventajas y desventajas"
+        },
+        "consulta_reescrita": "time-based availability vs request-based availability software architecture metrics",
+        "fragmentos": [
+          {
+            "fuente_id": "F02",
+            "pagina_impresa": 27,
+            "distancia": 0.108
+          },
+          {
+            "fuente_id": "F02",
+            "pagina_impresa": 27,
+            "distancia": 0.102
+          },
+          {
+            "fuente_id": "F04",
+            "pagina_impresa": 97,
+            "distancia": 0.121
+          },
+          {
+            "fuente_id": "F02",
+            "pagina_impresa": 38,
+            "distancia": 0.122
+          }
+        ],
+        "ejemplos_usados": [],
+        "decision_final": "respuesta_con_fragmentos",
+        "respuesta": "La disponibilidad basada en tiempo mide la disponibilidad utilizando el tiempo de actividad (*uptime*) frente al tiempo de inactividad (*downtime*) [F02, p. 27]. Por el contrario, la disponibilidad basada en solicitudes o tasa de éxito calcula la proporción de solicitudes exitosas sobre el total en una ventana móvil [F02, p. 27]. En servicios distribuidos globalmente, la métrica basada en tiempo pierde sentido porque el sistema suele estar parcialmente activo, prefiriendo la tasa de éxito [F02, p. 27].\n\nFuentes: [F02, p. 27]",
+        "latencia_s": 4.83
+      }
+    },
+    {
+      "id": "cmp-08",
+      "condicion": "sin_ejemplos",
+      "traza": {
+        "fecha": "2026-12-01T18:56:09+00:00",
+        "usuario": null,
+        "pregunta": "¿Qué diferencia hay entre el contexto delimitado de los microservicios y una arquitectura monolítica tradicional?",
+        "clasificacion": {
+          "tipo": "compromisos",
+          "accion": "rag",
+          "regla": "R3_compromisos",
+          "razon": "Pide comparar o evaluar ventajas y desventajas"
+        },
+        "consulta_reescrita": "bounded context microservices vs traditional monolithic architecture difference",
+        "fragmentos": [
+          {
+            "fuente_id": "F04",
+            "pagina_impresa": 247,
+            "distancia": 0.088
+          },
+          {
+            "fuente_id": "F04",
+            "pagina_impresa": 93,
+            "distancia": 0.11
+          },
+          {
+            "fuente_id": "F04",
+            "pagina_impresa": 245,
+            "distancia": 0.111
+          },
+          {
+            "fuente_id": "F04",
+            "pagina_impresa": 248,
+            "distancia": 0.105
+          }
+        ],
+        "ejemplos_usados": [],
+        "decision_final": "respuesta_con_fragmentos",
+        "respuesta": "En los microservicios, el contexto delimitado busca modelar un dominio o flujo de trabajo específico incluyendo todo lo necesario para operar, prefiriendo la duplicación frente al acoplamiento [F04, p. 247]. En contraste, en una arquitectura monolítica tradicional es común que los desarrolladores compartan clases y conceptos comunes, como clases de direcciones, entre partes dispares de la aplicación [F04, p. 247, 245].\n\nFuentes: [F04, p. 247], [F04, p. 245]",
+        "latencia_s": 4.91
+      }
+    },
+    {
+      "id": "cmp-08",
+      "condicion": "con_ejemplos",
+      "traza": {
+        "fecha": "2026-12-01T18:56:14+00:00",
+        "usuario": null,
+        "pregunta": "¿Qué diferencia hay entre el contexto delimitado de los microservicios y una arquitectura monolítica tradicional?",
+        "clasificacion": {
+          "tipo": "compromisos",
+          "accion": "rag",
+          "regla": "R3_compromisos",
+          "razon": "Pide comparar o evaluar ventajas y desventajas"
+        },
+        "consulta_reescrita": "bounded context microservices vs traditional monolithic architecture difference",
+        "fragmentos": [
+          {
+            "fuente_id": "F04",
+            "pagina_impresa": 247,
+            "distancia": 0.088
+          },
+          {
+            "fuente_id": "F04",
+            "pagina_impresa": 93,
+            "distancia": 0.11
+          },
+          {
+            "fuente_id": "F04",
+            "pagina_impresa": 245,
+            "distancia": 0.111
+          },
+          {
+            "fuente_id": "F04",
+            "pagina_impresa": 248,
+            "distancia": 0.105
+          }
+        ],
+        "ejemplos_usados": [
+          "ej-comp-018",
+          "ej-comp-019"
+        ],
+        "decision_final": "respuesta_con_fragmentos",
+        "respuesta": "En una arquitectura monolítica tradicional es común que los desarrolladores compartan clases y conceptos comunes entre partes dispares de la aplicación [F04, p. 247, 245]. En cambio, la filosofía de los microservicios se basa en el contexto delimitado (*bounded context*), donde cada servicio modela un dominio o flujo de trabajo específico e incluye todo lo necesario para operar [F04, p. 247]. Por ello, los arquitectos de microservicios prefieren la duplicación antes que el acoplamiento [F04, p. 247].\n\nFuentes: [F04, p. 247], [F04, p. 245]",
+        "latencia_s": 5.17
+      }
+    },
+    {
+      "id": "cmp-09",
+      "condicion": "con_ejemplos",
+      "traza": {
+        "fecha": "2026-12-01T18:56:19+00:00",
+        "usuario": null,
+        "pregunta": "Calcula la disponibilidad de tres componentes en serie al 99.99%, 99.95% y 99.9%",
+        "clasificacion": {
+          "tipo": "calculo",
+          "accion": "herramienta",
+          "regla": "R1_calculo",
+          "razon": "Contiene un valor de disponibilidad y pide un cálculo o describe componentes"
+        },
+        "decision_final": "herramienta",
+        "ejemplos_usados": [
+          "ej-calc-025",
+          "ej-calc-016",
+          "ej-calc-018"
+        ],
+        "herramienta": {
+          "nombre": "calcular_disponibilidad",
+          "entrada": {
+            "tipo": "serie",
+            "componentes": [
+              0.9999,
+              0.9995,
+              0.999
+            ]
+          },
+          "salida": {
+            "ok": true,
+            "disponibilidad": 0.9984006499500001,
+            "porcentaje": 99.84006,
+            "caida_minutos_anio": 840.62,
+            "caida_horas_anio": 14.01
+          }
+        },
+        "respuesta": "Disponibilidad total: 99.84006 % (unas 14.01 horas de caída al año, 840.62 min).\nFórmulas: en serie A = A1 × A2 × … × An; en paralelo A = 1 − (1−A1) × (1−A2) × … × (1−An).\nFuentes: [F01, p. 11-12]",
+        "latencia_s": 4.53
+      }
+    },
+    {
+      "id": "cmp-09",
+      "condicion": "sin_ejemplos",
+      "traza": {
+        "fecha": "2026-12-01T18:56:23+00:00",
+        "usuario": null,
+        "pregunta": "Calcula la disponibilidad de tres componentes en serie al 99.99%, 99.95% y 99.9%",
+        "clasificacion": {
+          "tipo": "calculo",
+          "accion": "herramienta",
+          "regla": "R1_calculo",
+          "razon": "Contiene un valor de disponibilidad y pide un cálculo o describe componentes"
+        },
+        "decision_final": "herramienta",
+        "ejemplos_usados": [],
+        "herramienta": {
+          "nombre": "calcular_disponibilidad",
+          "entrada": {
+            "tipo": "serie",
+            "componentes": [
+              99.99,
+              99.95,
+              99.9
+            ]
+          },
+          "salida": {
+            "ok": true,
+            "disponibilidad": 0.9984006499500001,
+            "porcentaje": 99.84006,
+            "caida_minutos_anio": 840.62,
+            "caida_horas_anio": 14.01
+          }
+        },
+        "respuesta": "Disponibilidad total: 99.84006 % (unas 14.01 horas de caída al año, 840.62 min).\nFórmulas: en serie A = A1 × A2 × … × An; en paralelo A = 1 − (1−A1) × (1−A2) × … × (1−An).\nFuentes: [F01, p. 11-12]",
+        "latencia_s": 5.42
+      }
+    },
+    {
+      "id": "cmp-10",
+      "condicion": "sin_ejemplos",
+      "traza": {
+        "fecha": "2026-12-01T18:56:29+00:00",
+        "usuario": null,
+        "pregunta": "Calcula cuántas horas de caída al año tiene un sistema con dos nodos redundantes al 99.9% cada uno, en paralelo",
+        "clasificacion": {
+          "tipo": "calculo",
+          "accion": "herramienta",
+          "regla": "R1_calculo",
+          "razon": "Contiene un valor de disponibilidad y pide un cálculo o describe componentes"
+        },
+        "decision_final": "herramienta",
+        "ejemplos_usados": [],
+        "herramienta": {
+          "nombre": "calcular_disponibilidad",
+          "entrada": {
+            "tipo": "paralelo",
+            "componentes": [
+              99.9,
+              99.9
+            ]
+          },
+          "salida": {
+            "ok": true,
+            "disponibilidad": 0.999999,
+            "porcentaje": 99.9999,
+            "caida_minutos_anio": 0.53,
+            "caida_horas_anio": 0.01
+          }
+        },
+        "respuesta": "Disponibilidad total: 99.9999 % (unas 0.01 horas de caída al año, 0.53 min).\nFórmulas: en serie A = A1 × A2 × … × An; en paralelo A = 1 − (1−A1) × (1−A2) × … × (1−An).\nFuentes: [F01, p. 11-12]",
+        "latencia_s": 4.61
+      }
+    },
+    {
+      "id": "cmp-10",
+      "condicion": "con_ejemplos",
+      "traza": {
+        "fecha": "2026-12-01T18:56:33+00:00",
+        "usuario": null,
+        "pregunta": "Calcula cuántas horas de caída al año tiene un sistema con dos nodos redundantes al 99.9% cada uno, en paralelo",
+        "clasificacion": {
+          "tipo": "calculo",
+          "accion": "herramienta",
+          "regla": "R1_calculo",
+          "razon": "Contiene un valor de disponibilidad y pide un cálculo o describe componentes"
+        },
+        "decision_final": "herramienta",
+        "ejemplos_usados": [
+          "ej-calc-012",
+          "ej-calc-034",
+          "ej-calc-010"
+        ],
+        "herramienta": {
+          "nombre": "calcular_disponibilidad",
+          "entrada": {
+            "tipo": "paralelo",
+            "componentes": [
+              0.999,
+              0.999
+            ]
+          },
+          "salida": {
+            "ok": true,
+            "disponibilidad": 0.999999,
+            "porcentaje": 99.9999,
+            "caida_minutos_anio": 0.53,
+            "caida_horas_anio": 0.01
+          }
+        },
+        "respuesta": "Disponibilidad total: 99.9999 % (unas 0.01 horas de caída al año, 0.53 min).\nFórmulas: en serie A = A1 × A2 × … × An; en paralelo A = 1 − (1−A1) × (1−A2) × … × (1−An).\nFuentes: [F01, p. 11-12]",
+        "latencia_s": 5.12
+      }
+    }
+  ],
+  "resumen_con": {
+    "clasificacion": [
+      10,
+      10
+    ],
+    "recuperacion_exacta": [
+      6,
+      8
+    ],
+    "recuperacion_cercana": [
+      6,
+      8
+    ],
+    "rechazos_indebidos": [
+      0,
+      8
+    ],
+    "herramienta": [
+      2,
+      2
+    ],
+    "rechazo_fuera_corpus": [
+      0,
+      0
+    ],
+    "termina_en_fuentes": [
+      10,
+      10
+    ],
+    "cita_correcta": [
+      8,
+      10
+    ],
+    "latencia_media_s": 4.7,
+    "latencia_max_s": 5.4
+  },
+  "resumen_sin": {
+    "clasificacion": [
+      10,
+      10
+    ],
+    "recuperacion_exacta": [
+      6,
+      8
+    ],
+    "recuperacion_cercana": [
+      6,
+      8
+    ],
+    "rechazos_indebidos": [
+      0,
+      8
+    ],
+    "herramienta": [
+      2,
+      2
+    ],
+    "rechazo_fuera_corpus": [
+      0,
+      0
+    ],
+    "termina_en_fuentes": [
+      10,
+      10
+    ],
+    "cita_correcta": [
+      8,
+      10
+    ],
+    "latencia_media_s": 4.9,
+    "latencia_max_s": 5.4
+  }
+}

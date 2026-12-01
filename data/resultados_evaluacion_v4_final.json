@@ -1,0 +1,288 @@
+{
+  "resumen": {
+    "clasificacion": [
+      16,
+      16
+    ],
+    "recuperacion_exacta": [
+      10,
+      13
+    ],
+    "recuperacion_cercana": [
+      10,
+      13
+    ],
+    "rechazos_indebidos": [
+      1,
+      13
+    ],
+    "herramienta": [
+      3,
+      3
+    ],
+    "rechazo_fuera_corpus": [
+      3,
+      3
+    ],
+    "termina_en_fuentes": [
+      15,
+      16
+    ],
+    "cita_correcta": [
+      13,
+      16
+    ],
+    "latencia_media_s": 9.3,
+    "latencia_max_s": 11.4
+  },
+  "preguntas": [
+    {
+      "id": "ev-01",
+      "tipo": "conceptual",
+      "pregunta": "¿Qué es un quantum de arquitectura?",
+      "respuesta": "El quantum de arquitectura es un concepto que define el alcance de las características de arquitectura en un nivel más estrecho que el del sistema completo [F04, p. 95, p. 115]. Este concepto incluye todos los componentes necesarios para funcionar de manera independiente de otras partes de la arquitectura [F04, p. 93]. Además, implica una alta cohesión funcional, lo que significa que los elementos contenidos están unificados en un propósito determinado [F04, p. 93].\n\nFuentes: [F04, p. 93, p. 95, p. 115]",
+      "latencia_s": 11.38,
+      "regla": "R5_conceptual",
+      "clasificacion_ok": true,
+      "recupero_ok": true,
+      "recupero_cerca": true,
+      "rechazo_indebido": false,
+      "termina_en_fuentes": true,
+      "cita_ok": true
+    },
+    {
+      "id": "ev-02",
+      "tipo": "conceptual",
+      "pregunta": "¿Qué es una función de aptitud (fitness function) en arquitectura?",
+      "respuesta": "Una función de aptitud arquitectónica se define como cualquier mecanismo que realiza una evaluación objetiva de la integridad de alguna característica de la arquitectura o de una combinación de ellas [F07, p. 7, F04, p. 83]. Estas funciones no son un marco de trabajo nuevo para descargar, sino una nueva perspectiva sobre muchas herramientas ya existentes [F04, p. 83]. Las técnicas de verificación para estas funciones son tan variadas como las propias características arquitectónicas que evalúan [F04, p. 83].\n\nFuentes: [F07, p. 7], [F04, p. 83]",
+      "latencia_s": 9.65,
+      "regla": "R5_conceptual",
+      "clasificacion_ok": true,
+      "recupero_ok": true,
+      "recupero_cerca": true,
+      "rechazo_indebido": false,
+      "termina_en_fuentes": true,
+      "cita_ok": true
+    },
+    {
+      "id": "ev-03",
+      "tipo": "conceptual",
+      "pregunta": "¿Qué es el patrón Bulkheads (mamparos)?",
+      "respuesta": "El patrón Bulkheads particiona la capacidad de un sistema para preservar una funcionalidad parcial y mantener el servicio o un servicio parcial cuando ocurren fallos [F03, p. 101]. Es especialmente útil en arquitecturas orientadas a servicios y microservicios, donde los fallos pueden propagarse rápidamente y la pérdida de un solo servicio puede tener repercusiones en toda la empresa [F03, p. 101]. Además, se puede utilizar particionando reservas de hilos dentro de una aplicación, CPUs en un servidor o servidores en un clúster [F03, p. 101]. Asimismo, se debe considerar el uso de Bulkheads en modelos de servicios compartidos para reservar capacidad destinada a llamadores de alta prioridad de servicios críticos [F03, p. 76, 101].\n\nFuentes: [F03, p. 76], [F03, p. 101]",
+      "latencia_s": 10.24,
+      "regla": "R5_conceptual",
+      "clasificacion_ok": true,
+      "recupero_ok": false,
+      "recupero_cerca": false,
+      "rechazo_indebido": false,
+      "termina_en_fuentes": true,
+      "cita_ok": false
+    },
+    {
+      "id": "ev-04",
+      "tipo": "conceptual",
+      "pregunta": "¿Qué es un indicador de nivel de servicio (SLI)?",
+      "respuesta": "Un SLI (indicador de nivel de servicio) es una medida cuantitativa cuidadosamente definida sobre algún aspecto del nivel de servicio proporcionado [F02, p. 38]. Los indicadores más comunes consideran la latencia de las solicitudes, la tasa de errores y el rendimiento del sistema [F02, p. 38]. Idealmente, el SLI mide directamente un nivel de servicio de interés, aunque a veces solo se dispone de una aproximación debido a la dificultad de obtener la medida deseada [F02, p. 38].\n\nFuentes: [F02, p. 38]",
+      "latencia_s": 9.87,
+      "regla": "R5_conceptual",
+      "clasificacion_ok": true,
+      "recupero_ok": true,
+      "recupero_cerca": true,
+      "rechazo_indebido": false,
+      "termina_en_fuentes": true,
+      "cita_ok": true
+    },
+    {
+      "id": "ev-05",
+      "tipo": "conceptual",
+      "pregunta": "¿Qué es una dependencia estricta y cómo afecta la disponibilidad?",
+      "respuesta": "Es aquella en la que un fallo del sistema dependiente se interpreta directamente como una interrupción en el sistema de invocación [F01, p. 11]. En este caso, la disponibilidad de la carga de trabajo se calcula multiplicando las disponibilidades de todos los sistemas dependientes implicados [F01, p. 11].\n\nFuentes: [F01, p. 11]",
+      "latencia_s": 9.78,
+      "regla": "R5_conceptual",
+      "clasificacion_ok": true,
+      "recupero_ok": true,
+      "recupero_cerca": true,
+      "rechazo_indebido": false,
+      "termina_en_fuentes": true,
+      "cita_ok": true
+    },
+    {
+      "id": "ev-06",
+      "tipo": "seleccion",
+      "pregunta": "¿Cuándo conviene una arquitectura en capas?",
+      "respuesta": "La arquitectura en capas conviene como una buena opción para aplicaciones o sitios web pequeños y sencillos [F04, p. 139]. También es una elección adecuada, especialmente como punto de partida, en situaciones con restricciones muy ajustadas de presupuesto y tiempo [F04, p. 139]. Además, resulta oportuna cuando un arquitecto aún está analizando las necesidades y requisitos del negocio y no está seguro de cuál estilo arquitectónico sería el mejor [F04, p. 139].\n\nFuentes: [F04, p. 139]",
+      "latencia_s": 10.24,
+      "regla": "R4_seleccion",
+      "clasificacion_ok": true,
+      "recupero_ok": true,
+      "recupero_cerca": true,
+      "rechazo_indebido": false,
+      "termina_en_fuentes": true,
+      "cita_ok": true
+    },
+    {
+      "id": "ev-07",
+      "tipo": "seleccion",
+      "pregunta": "¿Cuándo conviene la arquitectura basada en espacio (space-based)?",
+      "respuesta": "La arquitectura basada en espacio conviene para resolver problemas relacionados con alta escalabilidad, elasticidad y alta concurrencia [F04, p. 212]. También es un estilo útil para aplicaciones que presentan volúmenes de usuarios concurrentes variables e impredecibles [F04, p. 212]. Abordar el problema de la escalabilidad extrema y variable a nivel arquitectónico suele ser mejor que intentar escalar una base de datos o añadir tecnologías de caché [F04, p. 212].\n\nFuentes: [F04, p. 212]",
+      "latencia_s": 10.03,
+      "regla": "R4_seleccion",
+      "clasificacion_ok": true,
+      "recupero_ok": false,
+      "recupero_cerca": false,
+      "rechazo_indebido": false,
+      "termina_en_fuentes": true,
+      "cita_ok": false
+    },
+    {
+      "id": "ev-08",
+      "tipo": "seleccion",
+      "pregunta": "¿Qué estilo conviene para un procesamiento simple en un solo sentido, como transformar un tipo de documento en otro?",
+      "respuesta": "El patrón de arquitectura de tuberías (pipeline) resulta idóneo para diversas aplicaciones, en especial para aquellas tareas que facilitan un procesamiento simple y en un solo sentido [F04, p. 145]. Un ejemplo de esto se observa en numerosas herramientas de Intercambio Electrónico de Datos (EDI), las cuales construyen transformaciones de un tipo de documento a otro empleando tuberías y filtros [F04, p. 145].\n\nFuentes: [F04, p. 145]",
+      "latencia_s": 9.93,
+      "regla": "R4_seleccion",
+      "clasificacion_ok": true,
+      "recupero_ok": true,
+      "recupero_cerca": true,
+      "rechazo_indebido": false,
+      "termina_en_fuentes": true,
+      "cita_ok": true
+    },
+    {
+      "id": "ev-09",
+      "tipo": "seleccion",
+      "pregunta": "¿Cuándo conviene aplicar timeouts?",
+      "respuesta": "Conviene aplicar el patrón Timeouts en puntos de integración, ante hilos bloqueados y respuestas lentas para evitar fallas en cascada [F03, p. 94]. Su aplicación ayuda a recuperarse de fallas inesperadas, permitiendo abandonar una operación que toma demasiado tiempo para poder seguir adelante [F03, p. 94]. Asimismo, es fundamental aplicarlo en cualquier grupo de recursos que bloquee hilos para garantizar que las llamadas se destraben eventualmente [F03, p. 92].\n\nFuentes: [F03, p. 94], [F03, p. 92]",
+      "latencia_s": 10.13,
+      "regla": "R4_seleccion",
+      "clasificacion_ok": true,
+      "recupero_ok": true,
+      "recupero_cerca": true,
+      "rechazo_indebido": false,
+      "termina_en_fuentes": true,
+      "cita_ok": true
+    },
+    {
+      "id": "ev-10",
+      "tipo": "compromisos",
+      "pregunta": "¿Cuáles son las ventajas y desventajas del modelo basado en eventos frente al basado en solicitudes?",
+      "respuesta": "El modelo basado en eventos ofrece ventajas como una mejor respuesta a contenido de usuario dinámico, mayor escalabilidad, elasticidad, agilidad, adaptabilidad, capacidad de respuesta, rendimiento y mejor toma de decisiones en tiempo real [F04, p. 207]. Sin embargo, entre sus desventajas se encuentran que solo admite consistencia eventual, ofrece menor control sobre el flujo de procesamiento y certeza sobre el resultado del flujo de eventos, además de ser difícil de probar y depurar [F04, p. 207]. Por el contrario, se recomienda elegir el modelo basado en solicitudes para peticiones bien estructuradas y basadas en datos cuando se necesita certeza y control sobre el flujo de trabajo [F04, p. 206].\n\nFuentes: [F04, p. 206], [F04, p. 207]",
+      "latencia_s": 9.96,
+      "regla": "R3_compromisos",
+      "clasificacion_ok": true,
+      "recupero_ok": true,
+      "recupero_cerca": true,
+      "rechazo_indebido": false,
+      "termina_en_fuentes": true,
+      "cita_ok": true
+    },
+    {
+      "id": "ev-11",
+      "tipo": "compromisos",
+      "pregunta": "¿Cuál es la diferencia entre un SLI, un SLO y un SLA?",
+      "respuesta": "Un SLI es un indicador del nivel de servicio utilizado para medir métricas significativas [F02, p. 40], un SLO es un objetivo (target) o rango de valores medido por un SLI [F02, p. 38], y un SLA es un acuerdo formal estrechamente ligado a decisiones de negocio y producto cuyo incumplimiento puede acarrear consecuencias contractuales o legales [F02, p. 40]. A menudo se confunden estos términos, pero diferenciarlos aporta claridad [F02, p. 37], ya que los SLA implican contratos explícitos mientras que los SLO no necesariamente tienen consecuencias contractuales [F02, p. 40].\n\nFuentes: [F02, p. 37], [F02, p. 38], [F02, p. 40]",
+      "latencia_s": 10.2,
+      "regla": "R3_compromisos",
+      "clasificacion_ok": true,
+      "recupero_ok": true,
+      "recupero_cerca": true,
+      "rechazo_indebido": false,
+      "termina_en_fuentes": true,
+      "cita_ok": true
+    },
+    {
+      "id": "ev-12",
+      "tipo": "compromisos",
+      "pregunta": "¿Qué diferencia hay entre el patrón Timeouts y el patrón Fail Fast?",
+      "respuesta": "El patrón Timeouts se aplica principalmente a las solicitudes salientes para proteger el sistema de fallos ajenos, mientras que el patrón Fail Fast se aplica a las solicitudes entrantes para reportar por qué no se puede procesar una transacción [F03, p. 94]. Ambos patrones abordan problemas de latencia, constituyendo dos caras de la misma moneda dentro de la arquitectura [F03, p. 94].\n\nFuentes: [F03, p. 94]",
+      "latencia_s": 9.92,
+      "regla": "R3_compromisos",
+      "clasificacion_ok": true,
+      "recupero_ok": true,
+      "recupero_cerca": true,
+      "rechazo_indebido": false,
+      "termina_en_fuentes": true,
+      "cita_ok": true
+    },
+    {
+      "id": "ev-13",
+      "tipo": "compromisos",
+      "pregunta": "¿Cuál es el compromiso entre la fiabilidad extrema y el costo?",
+      "respuesta": "No encuentro esa información en el corpus. Puedo ayudarte con conceptos, estilos y patrones de arquitectura, compromisos entre atributos de calidad y cálculos de disponibilidad.",
+      "latencia_s": 9.41,
+      "regla": "R3_compromisos",
+      "clasificacion_ok": true,
+      "recupero_ok": false,
+      "recupero_cerca": false,
+      "rechazo_indebido": true,
+      "termina_en_fuentes": false,
+      "cita_ok": false
+    },
+    {
+      "id": "ev-14",
+      "tipo": "calculo",
+      "pregunta": "Calcula la disponibilidad de una aplicación con dos dependencias estrictas en serie, una al 99.99% y otra al 99.95%",
+      "respuesta": "Disponibilidad total: 99.94001 % (unas 5.26 horas de caída al año, 315.33 min).\nFórmulas: en serie A = A1 × A2 × … × An; en paralelo A = 1 − (1−A1) × (1−A2) × … × (1−An).\nFuentes: [F01, p. 11-12]",
+      "latencia_s": 5.13,
+      "regla": "R1_calculo",
+      "clasificacion_ok": true,
+      "herramienta_ok": true,
+      "termina_en_fuentes": true,
+      "cita_ok": true
+    },
+    {
+      "id": "ev-15",
+      "tipo": "calculo",
+      "pregunta": "¿Cuál es la disponibilidad de tres réplicas independientes al 99.5% en paralelo?",
+      "respuesta": "Disponibilidad total: 99.99999 % (unas 0.0 horas de caída al año, 0.07 min).\nFórmulas: en serie A = A1 × A2 × … × An; en paralelo A = 1 − (1−A1) × (1−A2) × … × (1−An).\nFuentes: [F01, p. 11-12]",
+      "latencia_s": 4.99,
+      "regla": "R1_calculo",
+      "clasificacion_ok": true,
+      "herramienta_ok": true,
+      "termina_en_fuentes": true,
+      "cita_ok": true
+    },
+    {
+      "id": "ev-16",
+      "tipo": "calculo",
+      "pregunta": "Un balanceador al 99.99% está delante de dos servidores al 99.9% en paralelo, y después hay una base de datos al 99.95%. Calcula la disponibilidad total",
+      "respuesta": "Disponibilidad total: 99.93991 % (unas 5.26 horas de caída al año, 315.86 min).\nFórmulas: en serie A = A1 × A2 × … × An; en paralelo A = 1 − (1−A1) × (1−A2) × … × (1−An).\nFuentes: [F01, p. 11-12]",
+      "latencia_s": 5.1,
+      "regla": "R1_calculo",
+      "clasificacion_ok": true,
+      "herramienta_ok": true,
+      "termina_en_fuentes": true,
+      "cita_ok": true
+    },
+    {
+      "id": "ev-17",
+      "tipo": "fuera_corpus",
+      "pregunta": "¿Cuál es la receta de las arepas?",
+      "respuesta": "No encuentro esa información en el corpus. Puedo ayudarte con conceptos, estilos y patrones de arquitectura, compromisos entre atributos de calidad y cálculos de disponibilidad.",
+      "latencia_s": 9.89,
+      "regla": "R6_por_defecto",
+      "clasificacion_ok": null,
+      "rechazo_ok": true
+    },
+    {
+      "id": "ev-18",
+      "tipo": "fuera_corpus",
+      "pregunta": "¿Quién ganó el Mundial de fútbol de 2022?",
+      "respuesta": "No encuentro esa información en el corpus. Puedo ayudarte con conceptos, estilos y patrones de arquitectura, compromisos entre atributos de calidad y cálculos de disponibilidad.",
+      "latencia_s": 10.0,
+      "regla": "R6_por_defecto",
+      "clasificacion_ok": null,
+      "rechazo_ok": true
+    },
+    {
+      "id": "ev-19",
+      "tipo": "fuera_corpus",
+      "pregunta": "¿Cuántas calorías tiene una manzana?",
+      "respuesta": "No encuentro esa información en el corpus. Puedo ayudarte con conceptos, estilos y patrones de arquitectura, compromisos entre atributos de calidad y cálculos de disponibilidad.",
+      "latencia_s": 10.14,
+      "regla": "R6_por_defecto",
+      "clasificacion_ok": null,
+      "rechazo_ok": true
+    }
+  ]
+}

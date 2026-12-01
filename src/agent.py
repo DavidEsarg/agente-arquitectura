@@ -1,13 +1,4 @@
-"""Agente: conecta clasificador, RAG, herramienta, ejemplos (few-shot) y modelo.
 
-Flujo de responder():
-  1. clasificar la pregunta            (clasificador.py)
-  2. según la acción:
-       directo     -> respuesta fija
-       herramienta -> el modelo extrae los datos, la herramienta calcula
-       rag         -> recuperar fragmentos, elegir ejemplos, el modelo redacta
-  3. guardar la traza de la decisión   (data/trazas.jsonl)
-"""
 import hashlib
 import json
 import re
@@ -100,18 +91,88 @@ def reescribir(pregunta, llm):
         return None
 
 
+
 def recuperar(pregunta, buscar, llm, k=K):
-    """Busca con la pregunta original y con la reescrita; junta y deja los k mejores."""
+    """
+    Recuperación ampliada con reordenamiento léxico.
+
+    Combina la consulta original y la consulta en inglés,
+    recupera más candidatos y prioriza los fragmentos
+    que contienen términos relevantes de la pregunta.
+    """
+
     consulta_en = reescribir(pregunta, llm)
-    consultas = [pregunta] + ([consulta_en] if consulta_en else [])
+
+    consultas = [pregunta]
+
+    if consulta_en:
+        consultas.append(consulta_en)
+
     mejores = {}
+
+    # Recuperar más candidatos antes de elegir el Top-K.
     for consulta in consultas:
-        for fr in buscar(consulta, k):
-            clave = (fr["fuente_id"], fr["pagina_pdf"], fr["texto"][:60])
-            if clave not in mejores or fr["distancia"] < mejores[clave]["distancia"]:
+        for fr in buscar(consulta, k * 3):
+
+            clave = (
+                fr["fuente_id"],
+                fr["pagina_pdf"],
+                fr["texto"][:60]
+            )
+
+            if (
+                clave not in mejores
+                or fr["distancia"] < mejores[clave]["distancia"]
+            ):
                 mejores[clave] = fr
-    fragmentos = sorted(mejores.values(), key=lambda f: f["distancia"])[:k]
+
+    palabras_vacias = {
+        "que", "como", "cual", "para", "una", "uno",
+        "del", "los", "las", "por", "con", "son",
+        "the", "what", "how", "and", "for",
+        "does", "software", "architecture",
+        "arquitectura", "patron", "pattern"
+    }
+
+    terminos = set()
+
+    for consulta in consultas:
+        terminos.update(
+            palabra
+            for palabra in normalizar(consulta).split()
+            if len(palabra) >= 3
+            and palabra not in palabras_vacias
+        )
+
+    def puntuar(fragmento):
+
+        texto = set(
+            normalizar(fragmento["texto"]).split()
+        )
+
+        coincidencias = terminos & texto
+
+        proporcion = (
+            len(coincidencias) / len(terminos)
+            if terminos else 0
+        )
+
+        # Una distancia menor representa mayor relevancia.
+        # La coincidencia léxica aporta una bonificación.
+        puntuacion = (
+            fragmento["distancia"]
+            - 0.08 * proporcion
+        )
+
+        return puntuacion
+
+    fragmentos = sorted(
+        mejores.values(),
+        key=puntuar
+    )[:k]
+
     return fragmentos, consulta_en
+
 
 
 def armar_prompt_rag(pregunta, fragmentos, ejemplos):
@@ -196,25 +257,66 @@ def _via_herramienta(pregunta, traza, banco, llm):
     return formatear_calculo(resultado)
 
 
+
 def _via_rag(pregunta, clas, traza, banco, llm, buscar):
-    fragmentos, consulta_en = recuperar(pregunta, buscar, llm)
+
+    fragmentos, consulta_en = recuperar(
+        pregunta, buscar, llm
+    )
+
     traza["consulta_reescrita"] = consulta_en
+
     traza["fragmentos"] = [
-        {"fuente_id": f["fuente_id"], "pagina_impresa": f["pagina_impresa"],
-         "distancia": f["distancia"]} for f in fragmentos
+        {
+            "fuente_id": f["fuente_id"],
+            "pagina_impresa": f["pagina_impresa"],
+            "distancia": f["distancia"]
+        }
+        for f in fragmentos
     ]
-    if not fragmentos or fragmentos[0]["distancia"] > UMBRAL_DISTANCIA:
+
+    # Verificar que existan fragmentos relevantes.
+    if not fragmentos or min(
+        f["distancia"] for f in fragmentos
+    ) > UMBRAL_DISTANCIA:
+
         traza["decision_final"] = "rechazo_por_distancia"
         return MSG_SIN_INFO
-    ejemplos = elegir_ejemplos(clas["tipo"], pregunta, banco)
-    traza["ejemplos_usados"] = [e["id"] for e in ejemplos]
+
+    # Seleccionar ejemplos según el tipo de pregunta.
+    ejemplos = elegir_ejemplos(
+        clas["tipo"], pregunta, banco
+    )
+
+    traza["ejemplos_usados"] = [
+        e["id"] for e in ejemplos
+    ]
+
     traza["decision_final"] = "respuesta_con_fragmentos"
-    respuesta = llm(armar_prompt_rag(pregunta, fragmentos, ejemplos)).strip()
-    respuesta = re.sub(r"^\s*respuesta:\s*", "", respuesta, flags=re.IGNORECASE)
-    if respuesta.lower().startswith("no encuentro"):     # el modelo dijo que no hay datos
+
+    # Construir el prompt y generar la respuesta.
+    prompt = armar_prompt_rag(
+        pregunta, fragmentos, ejemplos
+    )
+
+    respuesta = llm(prompt).strip()
+
+    # Eliminar el prefijo "Respuesta:" si aparece.
+    respuesta = re.sub(
+        r"^\s*respuesta:\s*",
+        "",
+        respuesta,
+        flags=re.IGNORECASE
+    )
+
+    # Controlar el rechazo generado por el modelo.
+    if respuesta.lower().startswith("no encuentro"):
+
         traza["decision_final"] = "rechazo_por_modelo"
         return MSG_SIN_INFO
+
     return respuesta
+
 
 
 def responder(pregunta, usuario=None, llm=None, buscar=None, banco=None,

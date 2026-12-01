@@ -57,7 +57,7 @@ La pregunta «¿Qué significa una disponibilidad del 99.9 %?» se enviaba a la 
 **Positivas**
 
 - Decisiones deterministas, sin costo de API ni latencia, y trazables: cada respuesta registra qué regla se aplicó y por qué.
-- Se puede probar sin modelo. Hay 53 pruebas automáticas, entre ellas las de las reglas.
+- Se puede probar sin modelo. Hay 68 pruebas automáticas, entre ellas las de las reglas.
 - Resultado en la evaluación: 16/16 en clasificación, tanto en v1 como en v2.
 
 **Negativas y riesgos**

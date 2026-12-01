@@ -1,25 +1,28 @@
-"""Herramienta de cálculo de disponibilidad compuesta.
-
-Serie:    A = A1 * A2 * ... * An          (todos deben funcionar)
-Paralelo: A = 1 - (1-A1)*(1-A2)*...*(1-An) (falla solo si fallan todos)
-"""
-
 MINUTOS_ANIO = 365 * 24 * 60  # 525600
 MAX_PROFUNDIDAD = 10
 
 
+
 def _normalizar(valor):
-    """Acepta 0.999 (fracción) o 99.9 (porcentaje). Devuelve una fracción entre 0 y 1."""
+    """Convierte la disponibilidad en una fracción entre 0 y 1."""
+
     if isinstance(valor, bool) or not isinstance(valor, (int, float)):
-        raise ValueError(f"La disponibilidad debe ser un número, recibí: {valor!r}")
+        raise ValueError(
+            f"La disponibilidad debe ser un número, recibí: {valor!r}"
+        )
+
     if 1 < valor <= 100:
         valor = valor / 100
-    if not 0 < valor <= 1:
+
+    if not 0 <= valor <= 1:
         raise ValueError(
-            f"La disponibilidad {valor} no es válida: debe estar entre 0 y 1 "
+            f"La disponibilidad {valor} no es válida: "
+            "debe estar entre 0 y 1 "
             "(o entre 0 y 100 si es porcentaje)"
         )
+
     return float(valor)
+
 
 
 def _calcular(nodo, profundidad=0):

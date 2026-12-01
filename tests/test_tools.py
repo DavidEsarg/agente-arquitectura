@@ -34,7 +34,6 @@ def test_un_solo_componente():
 @pytest.mark.parametrize("entrada", [
     {"tipo": "serie", "componentes": []},
     {"tipo": "serie", "componentes": [101, 0.9]},
-    {"tipo": "serie", "componentes": [0, 0.9]},
     {"tipo": "serie", "componentes": [-0.2]},
     {"tipo": "serie", "componentes": ["alto"]},
     {"tipo": "serie", "componentes": [True]},
@@ -55,3 +54,30 @@ def test_profundidad_excesiva():
         nodo = {"tipo": "serie", "componentes": [nodo]}
     assert calcular_disponibilidad(nodo)["ok"] is False
     
+ 
+def test_disponibilidad_cero_serie():
+    r = calcular_disponibilidad({
+        "tipo": "serie",
+        "componentes": [0, 0.99]
+    })
+    assert r["ok"] is True
+    assert r["porcentaje"] == 0
+
+
+def test_disponibilidad_cero_paralelo():
+    r = calcular_disponibilidad({
+        "tipo": "paralelo",
+        "componentes": [0, 0.99]
+    })
+    assert r["ok"] is True
+    assert r["porcentaje"] == pytest.approx(99)
+
+
+def test_disponibilidad_perfecta():
+    r = calcular_disponibilidad({
+        "tipo": "paralelo",
+        "componentes": [1, 0.99]
+    })
+    assert r["ok"] is True
+    assert r["porcentaje"] == 100
+    assert r["caida_minutos_anio"] == 0

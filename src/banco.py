@@ -1,12 +1,4 @@
-"""Herramientas para construir el banco de ejemplos (Ruta 2).
 
-Flujo:
-  python3 src/banco.py borradores   # redacta un borrador por pregunta (con RAG + modelo)
-  python3 src/banco.py revision     # genera docs/revision_borradores.md para revisar
-  (editas las respuestas en ese archivo y marcas [x] las que apruebas)
-  python3 src/banco.py consolidar   # agrega al banco lo aprobado y los ejemplos de cálculo
-  python3 src/banco.py verificar    # comprueba tamaño, formato, citas y separación
-"""
 import json
 import re
 import sys

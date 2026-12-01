@@ -1,11 +1,4 @@
-"""Lógica de decisión del agente.
 
-Recibe la pregunta del usuario y decide DOS cosas:
-  1. tipo:   conceptual | seleccion | compromisos | calculo | saludo
-  2. accion: rag | herramienta | directo
-
-Las reglas se evalúan EN ORDEN y gana la primera que se cumple.
-"""
 import re
 import unicodedata
 
