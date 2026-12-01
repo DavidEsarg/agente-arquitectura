@@ -1,0 +1,176 @@
+{
+  "resumen": {
+    "clasificacion": [
+      10,
+      10
+    ],
+    "recuperacion_exacta": [
+      4,
+      8
+    ],
+    "recuperacion_cercana": [
+      6,
+      8
+    ],
+    "rechazos_indebidos": [
+      1,
+      8
+    ],
+    "herramienta": [
+      2,
+      2
+    ],
+    "rechazo_fuera_corpus": [
+      0,
+      0
+    ],
+    "termina_en_fuentes": [
+      9,
+      10
+    ],
+    "cita_correcta": [
+      5,
+      10
+    ],
+    "latencia_media_s": 2.4,
+    "latencia_max_s": 11.5
+  },
+  "preguntas": [
+    {
+      "id": "cmp-01",
+      "tipo": "conceptual",
+      "pregunta": "¿Qué es una falla en cascada?",
+      "respuesta": "Los fragmentos no mencionan directamente una definición exacta de qué es una falla en cascada, pero indican que las fallas en cascada son el acelerador de grietas número uno en los sistemas de software [F03, p. 50]. Además, se señala que un retraso en el proveedor provoca que el emisor genere más solicitudes de reintentos especulativos, lo que congestiona aún más los hilos del emisor cuando el proveedor ya responde con lentitud [F03, p. 50].\n\nFuentes: [F03, p. 50]",
+      "latencia_s": 11.49,
+      "regla": "R5_conceptual",
+      "clasificacion_ok": true,
+      "recupero_ok": false,
+      "recupero_cerca": true,
+      "rechazo_indebido": false,
+      "termina_en_fuentes": true,
+      "cita_ok": false
+    },
+    {
+      "id": "cmp-02",
+      "tipo": "conceptual",
+      "pregunta": "¿Qué es el objetivo de tiempo de recuperación (RTO)?",
+      "respuesta": "El objetivo de tiempo de recuperación (RTO) es la máxima demora aceptable definida por la organización entre la interrupción del servicio y su restablecimiento [F01, p. 14]. Este valor determina el período de tiempo que se considera admisible para que el servicio permanezca no disponible [F01, p. 14]. Además, funciona como un valor objetivo o máximo permitido para un solo evento que afecta la disponibilidad [F01, p. 14].\n\nFuentes: [F01, p. 14]",
+      "latencia_s": 1.67,
+      "regla": "R5_conceptual",
+      "clasificacion_ok": true,
+      "recupero_ok": true,
+      "recupero_cerca": true,
+      "rechazo_indebido": false,
+      "termina_en_fuentes": true,
+      "cita_ok": true
+    },
+    {
+      "id": "cmp-03",
+      "tipo": "conceptual",
+      "pregunta": "¿En qué consiste el patrón Steady State (estado estable)?",
+      "respuesta": "El patrón Steady State ayuda a evitar problemas como la acumulación de residuos que generan respuestas lentas y pérdidas de memoria [F03, p. 105]. Fomenta la disciplina operativa limitando la necesidad de que los administradores inicien sesión en servidores de producción y elimina la necesidad de intervenciones humanas recurrentes, como limpiezas manuales de disco o reinicios nocturnos [F03, p. 105]. Además, requiere que la aplicación purgue sus propios datos utilizando la lógica de la aplicación para mantener la integridad lógica [F03, p. 105].\n\nFuentes: [F03, p. 105]",
+      "latencia_s": 1.77,
+      "regla": "R5_conceptual",
+      "clasificacion_ok": true,
+      "recupero_ok": false,
+      "recupero_cerca": false,
+      "rechazo_indebido": false,
+      "termina_en_fuentes": true,
+      "cita_ok": false
+    },
+    {
+      "id": "cmp-04",
+      "tipo": "conceptual",
+      "pregunta": "¿Qué secciones tiene un registro de decisión de arquitectura (ADR)?",
+      "respuesta": "Un registro de decisión de arquitectura (ADR) consta de cinco secciones principales: Título, Estado, Contexto, Decisión y Consecuencias [F04, p. 285]. Además, habitualmente se pueden añadir dos secciones adicionales como parte de la estructura básica: Cumplimiento y Notas [F04, p. 285].\n\nFuentes: [F04, p. 285]",
+      "latencia_s": 1.58,
+      "regla": "R6_por_defecto",
+      "clasificacion_ok": true,
+      "recupero_ok": true,
+      "recupero_cerca": true,
+      "rechazo_indebido": false,
+      "termina_en_fuentes": true,
+      "cita_ok": true
+    },
+    {
+      "id": "cmp-05",
+      "tipo": "seleccion",
+      "pregunta": "¿Cuándo conviene la arquitectura basada en servicios (service-based)?",
+      "respuesta": "La arquitectura basada en servicios conviene para muchas aplicaciones de negocio debido a su flexibilidad arquitectónica [F04, p. 163]. Es una opción muy popular porque ofrece simplicidad y un costo general menor en comparación con arquitecturas distribuidas más complejas y costosas como los microservicios [F04, p. 176]. Además, resulta ser una de las arquitecturas distribuidas más fáciles y rentables de implementar [F04, p. 176].\n\nFuentes: [F04, p. 163], [F04, p. 176]",
+      "latencia_s": 1.66,
+      "regla": "R4_seleccion",
+      "clasificacion_ok": true,
+      "recupero_ok": false,
+      "recupero_cerca": true,
+      "rechazo_indebido": false,
+      "termina_en_fuentes": true,
+      "cita_ok": false
+    },
+    {
+      "id": "cmp-06",
+      "tipo": "seleccion",
+      "pregunta": "¿Cuándo no conviene reintentar una llamada a un servicio?",
+      "respuesta": "No conviene reintentar una operación de manera inmediata si esta falló debido a un problema significativo, ya que es probable que vuelva a fallar [F03, p. 93]. Además, dentro de un centro de datos, las fallas suelen deberse a problemas en el otro extremo de la conexión que tienden a durar un tiempo, por lo que los reintentos rápidos probablemente también fallen [F03, p. 93].\n\nFuentes: [F03, p. 93]",
+      "latencia_s": 1.69,
+      "regla": "R4_seleccion",
+      "clasificacion_ok": true,
+      "recupero_ok": false,
+      "recupero_cerca": false,
+      "rechazo_indebido": false,
+      "termina_en_fuentes": true,
+      "cita_ok": false
+    },
+    {
+      "id": "cmp-07",
+      "tipo": "compromisos",
+      "pregunta": "¿Qué diferencia hay entre la disponibilidad basada en tiempo y la basada en solicitudes?",
+      "respuesta": "No encuentro esa información en el corpus. Puedo ayudarte con conceptos, estilos y patrones de arquitectura, compromisos entre atributos de calidad y cálculos de disponibilidad.",
+      "latencia_s": 1.63,
+      "regla": "R3_compromisos",
+      "clasificacion_ok": true,
+      "recupero_ok": true,
+      "recupero_cerca": true,
+      "rechazo_indebido": true,
+      "termina_en_fuentes": false,
+      "cita_ok": false
+    },
+    {
+      "id": "cmp-08",
+      "tipo": "compromisos",
+      "pregunta": "¿Qué diferencia hay entre el contexto delimitado de los microservicios y una arquitectura monolítica tradicional?",
+      "respuesta": "En los microservicios, el contexto delimitado (bounded context) implica que cada servicio modela un dominio o flujo de trabajo e incluye todo lo necesario para operar, prefiriendo la duplicación al acoplamiento [F04, p. 247]. En contraste, en una arquitectura monolítica tradicional es común que los desarrolladores compartan clases comunes y diversos conceptos entre partes dispares de la aplicación [F04, p. 247, 245].\n\nFuentes: [F04, p. 247], [F04, p. 245]",
+      "latencia_s": 1.83,
+      "regla": "R3_compromisos",
+      "clasificacion_ok": true,
+      "recupero_ok": true,
+      "recupero_cerca": true,
+      "rechazo_indebido": false,
+      "termina_en_fuentes": true,
+      "cita_ok": true
+    },
+    {
+      "id": "cmp-09",
+      "tipo": "calculo",
+      "pregunta": "Calcula la disponibilidad de tres componentes en serie al 99.99%, 99.95% y 99.9%",
+      "respuesta": "Disponibilidad total: 99.84006 % (unas 14.01 horas de caída al año, 840.62 min).\nFórmulas: en serie A = A1 × A2 × … × An; en paralelo A = 1 − (1−A1) × (1−A2) × … × (1−An).\nFuentes: [F01, p. 11-12]",
+      "latencia_s": 0.6,
+      "regla": "R1_calculo",
+      "clasificacion_ok": true,
+      "herramienta_ok": true,
+      "termina_en_fuentes": true,
+      "cita_ok": true
+    },
+    {
+      "id": "cmp-10",
+      "tipo": "calculo",
+      "pregunta": "Calcula cuántas horas de caída al año tiene un sistema con dos nodos redundantes al 99.9% cada uno, en paralelo",
+      "respuesta": "Disponibilidad total: 99.9999 % (unas 0.01 horas de caída al año, 0.53 min).\nFórmulas: en serie A = A1 × A2 × … × An; en paralelo A = 1 − (1−A1) × (1−A2) × … × (1−An).\nFuentes: [F01, p. 11-12]",
+      "latencia_s": 0.55,
+      "regla": "R1_calculo",
+      "clasificacion_ok": true,
+      "herramienta_ok": true,
+      "termina_en_fuentes": true,
+      "cita_ok": true
+    }
+  ]
+}

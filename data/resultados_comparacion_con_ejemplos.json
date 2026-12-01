@@ -1,0 +1,176 @@
+{
+  "resumen": {
+    "clasificacion": [
+      10,
+      10
+    ],
+    "recuperacion_exacta": [
+      4,
+      8
+    ],
+    "recuperacion_cercana": [
+      6,
+      8
+    ],
+    "rechazos_indebidos": [
+      3,
+      8
+    ],
+    "herramienta": [
+      2,
+      2
+    ],
+    "rechazo_fuera_corpus": [
+      0,
+      0
+    ],
+    "termina_en_fuentes": [
+      6,
+      10
+    ],
+    "cita_correcta": [
+      4,
+      10
+    ],
+    "latencia_media_s": 2.3,
+    "latencia_max_s": 11.2
+  },
+  "preguntas": [
+    {
+      "id": "cmp-01",
+      "tipo": "conceptual",
+      "pregunta": "¿Qué es una falla en cascada?",
+      "respuesta": "No encuentro esa información en el corpus. Puedo ayudarte con conceptos, estilos y patrones de arquitectura, compromisos entre atributos de calidad y cálculos de disponibilidad.",
+      "latencia_s": 11.16,
+      "regla": "R5_conceptual",
+      "clasificacion_ok": true,
+      "recupero_ok": false,
+      "recupero_cerca": true,
+      "rechazo_indebido": true,
+      "termina_en_fuentes": false,
+      "cita_ok": false
+    },
+    {
+      "id": "cmp-02",
+      "tipo": "conceptual",
+      "pregunta": "¿Qué es el objetivo de tiempo de recuperación (RTO)?",
+      "respuesta": "Es la máxima demora aceptable entre la interrupción del servicio y el restablecimiento del mismo [F01, p. 14]. Este valor determina el período de tiempo que se considera aceptable cuando el servicio no se encuentra disponible [F01, p. 14]. Además, el RTO funciona como un valor objetivo o máximo permitido para un único evento que afecta a la disponibilidad [F01, p. 14].\n\nFuentes: [F01, p. 14]",
+      "latencia_s": 1.44,
+      "regla": "R5_conceptual",
+      "clasificacion_ok": true,
+      "recupero_ok": true,
+      "recupero_cerca": true,
+      "rechazo_indebido": false,
+      "termina_en_fuentes": true,
+      "cita_ok": true
+    },
+    {
+      "id": "cmp-03",
+      "tipo": "conceptual",
+      "pregunta": "¿En qué consiste el patrón Steady State (estado estable)?",
+      "respuesta": "No encuentro esa información en el corpus. Puedo ayudarte con conceptos, estilos y patrones de arquitectura, compromisos entre atributos de calidad y cálculos de disponibilidad.",
+      "latencia_s": 1.33,
+      "regla": "R5_conceptual",
+      "clasificacion_ok": true,
+      "recupero_ok": false,
+      "recupero_cerca": false,
+      "rechazo_indebido": true,
+      "termina_en_fuentes": false,
+      "cita_ok": false
+    },
+    {
+      "id": "cmp-04",
+      "tipo": "conceptual",
+      "pregunta": "¿Qué secciones tiene un registro de decisión de arquitectura (ADR)?",
+      "respuesta": "La estructura básica de un registro de decisión de arquitectura (ADR) consta de cinco secciones principales: título, estado, contexto, decisión y consecuencias [F04, p. 285]. Habitualmente se añaden dos secciones adicionales a esta estructura básica, que son cumplimiento y notas [F04, p. 285]. Asimismo, esta estructura se puede ampliar para incluir cualquier otra sección que se considere necesaria, siempre que la plantilla se mantenga consistente y concisa [F04, p. 285].\n\nFuentes: [F04, p. 285]",
+      "latencia_s": 1.87,
+      "regla": "R6_por_defecto",
+      "clasificacion_ok": true,
+      "recupero_ok": true,
+      "recupero_cerca": true,
+      "rechazo_indebido": false,
+      "termina_en_fuentes": true,
+      "cita_ok": true
+    },
+    {
+      "id": "cmp-05",
+      "tipo": "seleccion",
+      "pregunta": "¿Cuándo conviene la arquitectura basada en servicios (service-based)?",
+      "respuesta": "La arquitectura basada en servicios conviene para muchas aplicaciones de negocio debido a su flexibilidad arquitectónica y a que carece de la complejidad y el costo de otros estilos distribuidos [F04, p. 163]. También es una opción popular porque representa una de las arquitecturas distribuidas más fáciles y rentables de implementar [F04, p. 176].\n\nFuentes: [F04, p. 163], [F04, p. 176]",
+      "latencia_s": 1.36,
+      "regla": "R4_seleccion",
+      "clasificacion_ok": true,
+      "recupero_ok": false,
+      "recupero_cerca": true,
+      "rechazo_indebido": false,
+      "termina_en_fuentes": true,
+      "cita_ok": false
+    },
+    {
+      "id": "cmp-06",
+      "tipo": "seleccion",
+      "pregunta": "¿Cuándo no conviene reintentar una llamada a un servicio?",
+      "respuesta": "No conviene reintentar una llamada de forma inmediata si la operación falló debido a un problema significativo, ya que es probable que vuelva a fallar [F03, p. 93]. Dentro de un centro de datos, los problemas en la red o con otros servidores tienden a durar un tiempo, por lo que los reintentos rápidos probablemente fracasarán de nuevo [F03, p. 93].\n\nFuentes: [F03, p. 93]",
+      "latencia_s": 1.57,
+      "regla": "R4_seleccion",
+      "clasificacion_ok": true,
+      "recupero_ok": false,
+      "recupero_cerca": false,
+      "rechazo_indebido": false,
+      "termina_en_fuentes": true,
+      "cita_ok": false
+    },
+    {
+      "id": "cmp-07",
+      "tipo": "compromisos",
+      "pregunta": "¿Qué diferencia hay entre la disponibilidad basada en tiempo y la basada en solicitudes?",
+      "respuesta": "No encuentro esa información en el corpus. Puedo ayudarte con conceptos, estilos y patrones de arquitectura, compromisos entre atributos de calidad y cálculos de disponibilidad.",
+      "latencia_s": 1.25,
+      "regla": "R3_compromisos",
+      "clasificacion_ok": true,
+      "recupero_ok": true,
+      "recupero_cerca": true,
+      "rechazo_indebido": true,
+      "termina_en_fuentes": false,
+      "cita_ok": false
+    },
+    {
+      "id": "cmp-08",
+      "tipo": "compromisos",
+      "pregunta": "¿Qué diferencia hay entre el contexto delimitado de los microservicios y una arquitectura monolítica tradicional?",
+      "respuesta": "Tuve un problema técnico al responder. Intenta de nuevo en un momento.",
+      "latencia_s": 0.86,
+      "regla": "R3_compromisos",
+      "clasificacion_ok": true,
+      "recupero_ok": true,
+      "recupero_cerca": true,
+      "rechazo_indebido": false,
+      "termina_en_fuentes": false,
+      "cita_ok": false
+    },
+    {
+      "id": "cmp-09",
+      "tipo": "calculo",
+      "pregunta": "Calcula la disponibilidad de tres componentes en serie al 99.99%, 99.95% y 99.9%",
+      "respuesta": "Disponibilidad total: 99.84006 % (unas 14.01 horas de caída al año, 840.62 min).\nFórmulas: en serie A = A1 × A2 × … × An; en paralelo A = 1 − (1−A1) × (1−A2) × … × (1−An).\nFuentes: [F01, p. 11-12]",
+      "latencia_s": 0.5,
+      "regla": "R1_calculo",
+      "clasificacion_ok": true,
+      "herramienta_ok": true,
+      "termina_en_fuentes": true,
+      "cita_ok": true
+    },
+    {
+      "id": "cmp-10",
+      "tipo": "calculo",
+      "pregunta": "Calcula cuántas horas de caída al año tiene un sistema con dos nodos redundantes al 99.9% cada uno, en paralelo",
+      "respuesta": "Disponibilidad total: 99.9999 % (unas 0.01 horas de caída al año, 0.53 min).\nFórmulas: en serie A = A1 × A2 × … × An; en paralelo A = 1 − (1−A1) × (1−A2) × … × (1−An).\nFuentes: [F01, p. 11-12]",
+      "latencia_s": 1.53,
+      "regla": "R1_calculo",
+      "clasificacion_ok": true,
+      "herramienta_ok": true,
+      "termina_en_fuentes": true,
+      "cita_ok": true
+    }
+  ]
+}
