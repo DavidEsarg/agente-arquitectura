@@ -1,5 +1,8 @@
 # Agente de IA especializado en Arquitectura de Software
 
+Usuario del bot: @Asistente_arq_bot
+Enlace directo: https://t.me/Asistente_arq_bot
+
 ## 1. Descripción del proyecto
 
 Este proyecto consiste en un agente de inteligencia artificial especializado en arquitectura de software, desarrollado en Python mediante un sistema de recuperación aumentada por generación (RAG), few-shot dinámico y una herramienta propia de cálculo de disponibilidad compuesta.
